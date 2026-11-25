@@ -103,7 +103,13 @@ public class ShootInSprayerModeEnemyBehaviour : EnemyBehaviour
             var distRay = Physics2D.Raycast(shootingPosition, proyectileDir, proyectileMaxDist, LayerMask.GetMask("Map"));
             float proyectileDist = distRay ? (shootingPosition - distRay.point).magnitude : proyectileMaxDist;
             LineXConfig lineConfig = new(_lineConfig, shootingPosition, proyectileDir, proyectileDist, () => proyectile == null);
-            LineXManager.lm.DrawLine(lineConfig);
+            var previewLineInfo = LineXManager.lm.DrawLine(lineConfig);
+            var lineDissapearModifier = previewLineInfo.GetModifierByType<DissapearOverTimeLineModifier>();
+            if (lineDissapearModifier != null)
+            {
+                lineDissapearModifier.LineDissapearSpeed = () => _proyectileData.ProyectileSpeed;
+                lineDissapearModifier.StartLineDissapear();
+            }
         }
     }
 

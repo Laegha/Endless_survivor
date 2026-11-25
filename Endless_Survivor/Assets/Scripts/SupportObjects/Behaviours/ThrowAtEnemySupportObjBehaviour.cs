@@ -59,7 +59,13 @@ public class ThrowAtEnemySupportObjBehaviour : SupportObjectBehaviour
         if (_trayectoryPreviewLineData == null)
             return;
         LineXConfig previewLineConfig = new(_trayectoryPreviewLineData, _verticalMovementCurve, _curveMultiplier, _distBetweenPreviewVertices, ObjControl.transform.position, _throwDirection, _totalDistance, () => ObjControl == null);
-        LineXManager.lm.DrawLine(previewLineConfig);
+        var previewLineInfo = LineXManager.lm.DrawLine(previewLineConfig);
+        var lineDissapearModifier = previewLineInfo.GetModifierByType<DissapearOverTimeLineModifier>();
+        if (lineDissapearModifier != null)
+        {
+            lineDissapearModifier.LineDissapearSpeed = () => _throwSpeed;
+            lineDissapearModifier.StartLineDissapear();
+        }
     }
     void MoveTowardsEnemy()
     {

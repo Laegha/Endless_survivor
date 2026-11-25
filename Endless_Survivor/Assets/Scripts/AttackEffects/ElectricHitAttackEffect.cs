@@ -12,9 +12,9 @@ public class ElectricHitAttackEffect : AttackEffect
     [SerializeField] float _maxDistBetweenEnemies;
     [Range(0f, 100f)]
     [SerializeField] float _damagePercentage;
-    [SerializeField] CustomLineTileInfo _zapVfxInterface;
-    [SerializeField] float _zapVfxDurationMin;
-    [SerializeField] float _zapVfxDurationMax;
+    [SerializeField] LineXConfig _vfxLineConfig;
+    [SerializeField] RandomBetweenTwoConstants _vfxDissapearSpeed;
+    [SerializeField] RandomBetweenTwoConstants _vfxDissapearDelay;
     
     float _damageMultiplier => _damagePercentage / 100;
     public ElectricHitAttackEffect(ElectricHitAttackEffect original, Attack affectedAttack) : base(original, affectedAttack)
@@ -28,9 +28,9 @@ public class ElectricHitAttackEffect : AttackEffect
         _maxElectricRays = electricHitOriginal._maxElectricRays;
         _maxDistBetweenEnemies = electricHitOriginal._maxDistBetweenEnemies;
         _damagePercentage = electricHitOriginal._damagePercentage;
-        _zapVfxInterface = electricHitOriginal._zapVfxInterface;
-        _zapVfxDurationMin = electricHitOriginal._zapVfxDurationMin;
-        _zapVfxDurationMax = electricHitOriginal._zapVfxDurationMax;
+        _vfxLineConfig = electricHitOriginal._vfxLineConfig;
+        _vfxDissapearSpeed = electricHitOriginal._vfxDissapearSpeed;
+        _vfxDissapearDelay = electricHitOriginal._vfxDissapearDelay;
 
         OnEnemyHit += ElectrifyNearbyEnemies;
     }
@@ -51,10 +51,20 @@ public class ElectricHitAttackEffect : AttackEffect
     void ZapEnemy(EnemyControl mainEnemy, EnemyControl zappedEnemy)
     {
         zappedEnemy.EnemyHP.TakeDamage((int)(AffectedAttack.ParentWeapon.Damage * _damageMultiplier));
-        var vfx = new GameObject("ElectricHitVFX");
-        var lr = vfx.AddComponent<CustomLineRenderer>();
+
+        LineXConfig vfxLineConfig = new(_vfxLineConfig, mainEnemy.transform.position, zappedEnemy.transform.position, Vector2.Distance(mainEnemy.transform.position, zappedEnemy.transform.position), null);
+        var previewLineInfo = LineXManager.lm.DrawLine(vfxLineConfig);
+        var lineDissapearModifier = previewLineInfo.GetModifierByType<DissapearOverTimeLineModifier>();
+        if (lineDissapearModifier != null)
+            GameManager.gm.DelayAction(_vfxDissapearDelay.rand, () => StartLineDissapear(lineDissapearModifier), () => previewLineInfo.LineTr == null);
         //lr.SetLineData(, _zapVfxInterface.isVertical, _zapVfxInterface.tileSize);
-        lr.GenerateLine(mainEnemy.transform.position, zappedEnemy.transform.position, _zapVfxInterface);
-        GameObject.Destroy(vfx, Random.Range(_zapVfxDurationMin, _zapVfxDurationMax));
+        //lr.GenerateLine(mainEnemy.transform.position, zappedEnemy.transform.position, _zapVfxInterface);
+        //GameObject.Destroy(vfx, Random.Range(_zapVfxDurationMin, _zapVfxDurationMax));
+    }
+
+    void StartLineDissapear(DissapearOverTimeLineModifier lineDissapearModifier)
+    {
+        lineDissapearModifier.LineDissapearSpeed = () => _vfxDissapearSpeed.rand;
+        lineDissapearModifier.StartLineDissapear();
     }
 }

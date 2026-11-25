@@ -68,7 +68,14 @@ public class ShootPlayerEnemyBehaviour : EnemyBehaviour
             var distRay = Physics2D.Raycast(shootingPosition, proyectileDir, proyectileMaxDist, LayerMask.GetMask("Map"));
             float proyectileDist = distRay ? (shootingPosition - distRay.point).magnitude : proyectileMaxDist;
             LineXConfig lineConfig = new(_lineConfig, shootingPosition, proyectileDir, proyectileDist, () => proyectile == null);
-            LineXManager.lm.DrawLine(lineConfig);
+            var previewLineInfo = LineXManager.lm.DrawLine(lineConfig);
+            var lineDissapearModifier = previewLineInfo.GetModifierByType<DissapearOverTimeLineModifier>();
+            if (lineDissapearModifier != null)
+            {
+                lineDissapearModifier.LineDissapearSpeed = () => _proyectileData.ProyectileSpeed;
+                lineDissapearModifier.StartLineDissapear();
+            }
+
         }
 
         SoundFXManager.sm.PlaySfx(_onShootSFX, EnemyControl.transform.position);

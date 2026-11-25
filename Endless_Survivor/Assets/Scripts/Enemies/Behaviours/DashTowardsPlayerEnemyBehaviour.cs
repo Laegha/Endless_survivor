@@ -61,6 +61,9 @@ public class DashTowardsPlayerEnemyBehaviour : EnemyBehaviour
             }
             LineXConfig contextConfig = new(_dashPreviewLineConfig, EnemyControl.transform.position, _direction, _dashDistance, () => EnemyControl == null);
             _previewLineInfo = LineXManager.lm.DrawLine(contextConfig);
+            var lineDissapearModifier = _previewLineInfo.GetModifierByType<DissapearOverTimeLineModifier>();
+            if(lineDissapearModifier != null)
+                lineDissapearModifier.LineDissapearSpeed = () => _dashSpeed;
             SoundFXManager.sm.PlaySfx(_onDashSFX, EnemyControl.transform.position);
 
         }
@@ -71,7 +74,9 @@ public class DashTowardsPlayerEnemyBehaviour : EnemyBehaviour
         }
         if (_previewLineInfo != null)
         {
-            //LineXManager.lm.StartLineDissapearing(_previewLineInfo);
+            var lineDissapearModifier = _previewLineInfo.GetModifierByType<DissapearOverTimeLineModifier>();
+            if (lineDissapearModifier != null)
+                lineDissapearModifier.StartLineDissapear();
             _previewLineInfo = null;
         }
 
