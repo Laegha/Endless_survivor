@@ -12,7 +12,7 @@ public class LineXData : ScriptableObject
     [SerializeField] int _lineRenderOffset;
     [SerializeField] CustomAnimation _lineStartPointAnimation;
     [SerializeField] CustomAnimation _lineEndPointAnimation;
-    [SerializeField] List<CustomLineModifierBase> _lineModifiers = new();
+    [SerializeReference] List<CustomLineModifierBase> _lineModifiers = new();
 
     public CustomLineTileInfo TileInfo { get { return _tileInfo; } }
     public Material LineMaterial { get { return _lineMaterial; } }
@@ -21,5 +21,5 @@ public class LineXData : ScriptableObject
     public int LineRenderOffset {  get { return _lineRenderOffset; } }
     public CustomAnimation LineStartPointAnimation { get { return _lineStartPointAnimation; } }
     public CustomAnimation LineEndPointAnimation { get { return _lineEndPointAnimation; } }
-    public List<CustomLineModifierBase> LineModifiers { get { return _lineModifiers; } }
+    public List<CustomLineModifierBase> LineModifiers { get { return _lineModifiers; } set { _lineModifiers = value; } }
 }
