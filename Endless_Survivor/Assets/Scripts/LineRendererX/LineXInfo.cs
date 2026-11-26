@@ -101,7 +101,7 @@ public class LineXInfo
     }
     public void GenerateLineSegment(Vector2 startPosition, Vector2 endPosition, CustomLineTileInfo tileInfo)//sprite size in pixels
     {
-        float tileSize = tileInfo.isVertical ? tileInfo.tileSize.y / 32 : tileInfo.tileSize.x / 32;
+        float tileSize = tileInfo.isVertical ? tileInfo.spriteSize.y / 32 : tileInfo.spriteSize.x / 32;
 
         Vector2 lineVector = endPosition - startPosition;
         float lineLength = lineVector.magnitude;
@@ -144,11 +144,11 @@ public class LineXInfo
             modifier.OnUpdate?.Invoke();
         }
     }
-    public T GetModifierByType<T>(Type modifierType) where T : CustomLineModifierBase
+    public T GetModifierByType<T>() where T : CustomLineModifierBase
     {
         foreach (var modifier in _activeLineModifiers)
         {
-            if (modifierType.GetType() == modifierType)
+            if (modifier.GetType() == typeof(T))
                 return (T)modifier;
         }
         return null;
