@@ -5,22 +5,22 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 
-public class LineXManager : MonoBehaviour
+public class CustomLineManager : MonoBehaviour
 {
-    static LineXManager instance;
-    public static LineXManager lm {  get { return instance; } }
-    List<(LineXInfo, Func<bool>)> _standbyLines = new();
+    static CustomLineManager instance;
+    public static CustomLineManager lm {  get { return instance; } }
+    List<(CustomLineInfo, Func<bool>)> _standbyLines = new();
 
     private void Awake()
     {
         instance = this;
     }
 
-    public LineXInfo DrawLine(LineXConfig lineConfig)
+    public CustomLineInfo DrawLine(CustomLineConfig lineConfig)
     {
         if(lineConfig.LineXData == null)
             return null;
-        LineXInfo lineInfo = new(lineConfig.LineXData, lineConfig.LineCurve, lineConfig.CurveMultiplier, lineConfig.DistBetweenVertices, lineConfig.InitialPos, lineConfig.HorizontalDir, lineConfig.TotalDist, lineConfig.AbortCondition);
+        CustomLineInfo lineInfo = new(lineConfig.LineXData, lineConfig.LineCurve, lineConfig.CurveMultiplier, lineConfig.DistBetweenVertices, lineConfig.InitialPos, lineConfig.HorizontalDir, lineConfig.TotalDist, lineConfig.AbortCondition);
         
         lineInfo.DrawLine();
 
@@ -29,7 +29,7 @@ public class LineXManager : MonoBehaviour
     }
     private void Update()
     {
-        List<(LineXInfo, Func<bool>)> standbyLinesCopy = new(_standbyLines);
+        List<(CustomLineInfo, Func<bool>)> standbyLinesCopy = new(_standbyLines);
         foreach (var lineCondition in standbyLinesCopy)
         {
             if (lineCondition.Item2 != null && lineCondition.Item2())

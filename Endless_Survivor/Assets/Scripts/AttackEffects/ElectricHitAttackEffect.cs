@@ -12,7 +12,7 @@ public class ElectricHitAttackEffect : AttackEffect
     [SerializeField] float _maxDistBetweenEnemies;
     [Range(0f, 100f)]
     [SerializeField] float _damagePercentage;
-    [SerializeField] LineXConfig _vfxLineConfig;
+    [SerializeField] CustomLineConfig _vfxLineConfig;
     [SerializeField] RandomBetweenTwoConstants _vfxDissapearSpeed;
     [SerializeField] RandomBetweenTwoConstants _vfxDissapearDelay;
     
@@ -52,8 +52,8 @@ public class ElectricHitAttackEffect : AttackEffect
     {
         zappedEnemy.EnemyHP.TakeDamage((int)(AffectedAttack.ParentWeapon.Damage * _damageMultiplier));
 
-        LineXConfig vfxLineConfig = new(_vfxLineConfig, mainEnemy.transform.position, zappedEnemy.transform.position, Vector2.Distance(mainEnemy.transform.position, zappedEnemy.transform.position), null);
-        var previewLineInfo = LineXManager.lm.DrawLine(vfxLineConfig);
+        CustomLineConfig vfxLineConfig = new(_vfxLineConfig, mainEnemy.transform.position, zappedEnemy.transform.position, Vector2.Distance(mainEnemy.transform.position, zappedEnemy.transform.position), null);
+        var previewLineInfo = CustomLineManager.lm.DrawLine(vfxLineConfig);
         var lineDissapearModifier = previewLineInfo.GetModifierByType<DissapearOverTimeLineModifier>();
         if (lineDissapearModifier != null)
             GameManager.gm.DelayAction(_vfxDissapearDelay.rand, () => StartLineDissapear(lineDissapearModifier), () => previewLineInfo.LineTr == null);

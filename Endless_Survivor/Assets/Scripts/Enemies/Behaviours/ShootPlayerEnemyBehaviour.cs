@@ -14,7 +14,7 @@ public class ShootPlayerEnemyBehaviour : EnemyBehaviour
     [SerializeField] float _proyectileRotationOffset;
 
     [SerializeField] ProyectileData _proyectileData;
-    [SerializeField] LineXConfig _lineConfig;
+    [SerializeField] CustomLineConfig _lineConfig;
 
     [SerializeField] SFXInfo _onShootSFX;
 
@@ -67,9 +67,10 @@ public class ShootPlayerEnemyBehaviour : EnemyBehaviour
             Vector2 proyectileDir = proyectile.transform.right;
             var distRay = Physics2D.Raycast(shootingPosition, proyectileDir, proyectileMaxDist, LayerMask.GetMask("Map"));
             float proyectileDist = distRay ? (shootingPosition - distRay.point).magnitude : proyectileMaxDist;
-            LineXConfig lineConfig = new(_lineConfig, shootingPosition, proyectileDir, proyectileDist, () => proyectile == null);
-            var previewLineInfo = LineXManager.lm.DrawLine(lineConfig);
+            CustomLineConfig lineConfig = new(_lineConfig, shootingPosition, proyectileDir, proyectileDist, () => proyectile == null);
+            var previewLineInfo = CustomLineManager.lm.DrawLine(lineConfig);
             var lineDissapearModifier = previewLineInfo.GetModifierByType<DissapearOverTimeLineModifier>();
+            Debug.Log("LINE DISSAPEAR MODIFIER " +  lineDissapearModifier);
             if (lineDissapearModifier != null)
             {
                 lineDissapearModifier.LineDissapearSpeed = () => _proyectileData.ProyectileSpeed;

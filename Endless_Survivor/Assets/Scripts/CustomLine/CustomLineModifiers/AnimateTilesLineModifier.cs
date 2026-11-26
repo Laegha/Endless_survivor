@@ -14,7 +14,7 @@ public class AnimateTilesLineModifier : CustomLineModifierBase
 
     List<CustomLineAnimatedTile> _animatedTiles = new();
 
-    public override void CopyValues(CustomLineModifierBase original, LineXInfo lineXInfo)
+    public override void CopyValues(CustomLineModifierBase original, CustomLineInfo lineXInfo)
     {
         base.CopyValues(original, lineXInfo);
         var animateTilesOriginal = original as AnimateTilesLineModifier;

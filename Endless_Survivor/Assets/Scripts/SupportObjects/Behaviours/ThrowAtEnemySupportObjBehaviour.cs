@@ -15,7 +15,7 @@ public class ThrowAtEnemySupportObjBehaviour : SupportObjectBehaviour
     [SerializeField] SFXInfo _onCollisionSFX; 
     //[SerializeField CustomAnimation _windupAnimation;
     [SerializeField] AnimationCurve _verticalMovementCurve;
-    [SerializeField] LineXData _trayectoryPreviewLineData;
+    [SerializeField] CustomLineData _trayectoryPreviewLineData;
     [SerializeField] float _distBetweenPreviewVertices;
     float _curveMultiplier = 1;//this could be serialized if it also applied to the movement vector and not only the preview
     Vector2 _initialPos;
@@ -58,8 +58,8 @@ public class ThrowAtEnemySupportObjBehaviour : SupportObjectBehaviour
 
         if (_trayectoryPreviewLineData == null)
             return;
-        LineXConfig previewLineConfig = new(_trayectoryPreviewLineData, _verticalMovementCurve, _curveMultiplier, _distBetweenPreviewVertices, ObjControl.transform.position, _throwDirection, _totalDistance, () => ObjControl == null);
-        var previewLineInfo = LineXManager.lm.DrawLine(previewLineConfig);
+        CustomLineConfig previewLineConfig = new(_trayectoryPreviewLineData, _verticalMovementCurve, _curveMultiplier, _distBetweenPreviewVertices, ObjControl.transform.position, _throwDirection, _totalDistance, () => ObjControl == null);
+        var previewLineInfo = CustomLineManager.lm.DrawLine(previewLineConfig);
         var lineDissapearModifier = previewLineInfo.GetModifierByType<DissapearOverTimeLineModifier>();
         if (lineDissapearModifier != null)
         {

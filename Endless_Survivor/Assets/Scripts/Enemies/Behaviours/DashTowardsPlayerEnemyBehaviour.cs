@@ -14,7 +14,7 @@ public class DashTowardsPlayerEnemyBehaviour : EnemyBehaviour
     [SerializeField] ParticleSystem _dashParticles;
     [SerializeField] float _particlesDuration;
     [SerializeField] bool _particlesFollowEnemy;
-    [SerializeField] LineXConfig _dashPreviewLineConfig;
+    [SerializeField] CustomLineConfig _dashPreviewLineConfig;
     [SerializeField] SFXInfo _onDashSFX;
 
     float _warmupTimer;
@@ -22,7 +22,7 @@ public class DashTowardsPlayerEnemyBehaviour : EnemyBehaviour
     bool _isActivated;
     bool _inDelayedFrame;
     float _lapsedDistance;
-    LineXInfo _previewLineInfo;
+    CustomLineInfo _previewLineInfo;
 
     public override void Initialize(EnemyBehaviour original, EnemyControl enemyControl)
     {
@@ -59,8 +59,8 @@ public class DashTowardsPlayerEnemyBehaviour : EnemyBehaviour
                 ParticleConfig particleConfig = new(_dashParticles, EnemyControl.transform.position, Quaternion.identity, _particlesDuration, _particlesFollowEnemy ? EnemyControl.transform : null, _particlesFollowEnemy, _particlesFollowEnemy);
                 ParticleManager.pm.SpawnParticles(particleConfig);
             }
-            LineXConfig contextConfig = new(_dashPreviewLineConfig, EnemyControl.transform.position, _direction, _dashDistance, () => EnemyControl == null);
-            _previewLineInfo = LineXManager.lm.DrawLine(contextConfig);
+            CustomLineConfig contextConfig = new(_dashPreviewLineConfig, EnemyControl.transform.position, _direction, _dashDistance, () => EnemyControl == null);
+            _previewLineInfo = CustomLineManager.lm.DrawLine(contextConfig);
             var lineDissapearModifier = _previewLineInfo.GetModifierByType<DissapearOverTimeLineModifier>();
             if(lineDissapearModifier != null)
                 lineDissapearModifier.LineDissapearSpeed = () => _dashSpeed;

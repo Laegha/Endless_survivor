@@ -6,7 +6,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-[CustomEditor(typeof(LineXData))]
+[CustomEditor(typeof(CustomLineData))]
 public class CustomLineDataEditor : Editor
 {
     Dictionary<Type, int> _modifierTypes = new Dictionary<Type, int>();
@@ -29,7 +29,7 @@ public class CustomLineDataEditor : Editor
         _lineModifiers = serializedObject.FindProperty("_lineModifiers");
         if (_lineModifiers == null)
         {
-            var data = target as LineXData;
+            var data = target as CustomLineData;
             data.LineModifiers = new();
         }
         _lineModifiers = serializedObject.FindProperty("_lineModifiers");
@@ -37,7 +37,7 @@ public class CustomLineDataEditor : Editor
         Debug.Log(_lineModifiers + "  line modifiers");
 
         List<Type> modifierTypes = Utility.GetSubclassesOf(typeof(CustomLineModifierBase));
-        LineXData lineData = (LineXData)target;
+        CustomLineData lineData = (CustomLineData)target;
         modifierTypes.ForEach(type => _modifierTypes.Add(type, lineData.LineModifiers.Where(behaviour => behaviour.GetType() == type).Count()));
     }
 
@@ -51,7 +51,7 @@ public class CustomLineDataEditor : Editor
 
         serializedObject.ApplyModifiedProperties();
         serializedObject.Update();
-        LineXData lineData= (LineXData)target;
+        CustomLineData lineData= (CustomLineData)target;
 
 
         EditorGUILayout.LabelField("Line Modifiers");

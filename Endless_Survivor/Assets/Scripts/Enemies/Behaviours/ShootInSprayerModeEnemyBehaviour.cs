@@ -20,7 +20,7 @@ public class ShootInSprayerModeEnemyBehaviour : EnemyBehaviour
     [Range(0, 1)][SerializeField] float _cycleMinSpeed;
     [Range(0, 1)][SerializeField] float _cycleMaxSpeed;
     [SerializeField] bool _resetCycleIfNotShootForTime;
-    [SerializeField] LineXConfig _lineConfig;
+    [SerializeField] CustomLineConfig _lineConfig;
     [SerializeField] SFXInfo _startShootingSFX;
 
     const int _curveLength = 1;
@@ -102,8 +102,8 @@ public class ShootInSprayerModeEnemyBehaviour : EnemyBehaviour
             Vector2 proyectileDir = proyectile.transform.right;
             var distRay = Physics2D.Raycast(shootingPosition, proyectileDir, proyectileMaxDist, LayerMask.GetMask("Map"));
             float proyectileDist = distRay ? (shootingPosition - distRay.point).magnitude : proyectileMaxDist;
-            LineXConfig lineConfig = new(_lineConfig, shootingPosition, proyectileDir, proyectileDist, () => proyectile == null);
-            var previewLineInfo = LineXManager.lm.DrawLine(lineConfig);
+            CustomLineConfig lineConfig = new(_lineConfig, shootingPosition, proyectileDir, proyectileDist, () => proyectile == null);
+            var previewLineInfo = CustomLineManager.lm.DrawLine(lineConfig);
             var lineDissapearModifier = previewLineInfo.GetModifierByType<DissapearOverTimeLineModifier>();
             if (lineDissapearModifier != null)
             {

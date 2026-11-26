@@ -4,9 +4,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
-public class LineXConfig
+public class CustomLineConfig
 {
-    [SerializeField] LineXData _lineData;
+    [SerializeField] CustomLineData _lineData;
     //ADD SOMETHING THAT MAKES THE CURVE A FRAGMENT OF THE FULL LINE OR THE FULL LINE ITSELF (like if the curve repeats until the line is done or if the curve is the full line)
     [SerializeField] AnimationCurve _lineCurve;
     [SerializeField] float _curveMultiplier = 1;
@@ -16,7 +16,7 @@ public class LineXConfig
     float _totalDist;
     Func<bool> _abortCondition;
 
-    public LineXData LineXData {  get { return _lineData; } }
+    public CustomLineData LineXData {  get { return _lineData; } }
     public AnimationCurve LineCurve { get { return _lineCurve; } }
     public float CurveMultiplier { get { return _curveMultiplier; } }
     public float DistBetweenVertices {  get { return _distBetweenVertices; } }
@@ -25,7 +25,7 @@ public class LineXConfig
     public Vector2 HorizontalDir { get { return _horizontalDir; } }
     public Func<bool> AbortCondition { get { return _abortCondition; } }
 
-    public LineXConfig(LineXData lineData, AnimationCurve lineCurve, float curveMultiplier, float distBetweenVertices, Vector2 initialPos, Vector2 horizontalDir, float totalDist, Func<bool> abortCondition)
+    public CustomLineConfig(CustomLineData lineData, AnimationCurve lineCurve, float curveMultiplier, float distBetweenVertices, Vector2 initialPos, Vector2 horizontalDir, float totalDist, Func<bool> abortCondition)
     {
         _lineData = lineData;
         _lineCurve = lineCurve;
@@ -36,7 +36,7 @@ public class LineXConfig
         _totalDist = totalDist;
         _abortCondition = abortCondition;
     }
-    public LineXConfig(LineXConfig original, Vector2 initialPos, Vector2 horizontalDir, float totalDist, Func<bool> abortCondition)
+    public CustomLineConfig(CustomLineConfig original, Vector2 initialPos, Vector2 horizontalDir, float totalDist, Func<bool> abortCondition)
     {
         _lineData = original._lineData;
         _lineCurve = original._lineCurve;

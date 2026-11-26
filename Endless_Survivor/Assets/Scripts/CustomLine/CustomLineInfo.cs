@@ -4,9 +4,9 @@ using System.Collections.Generic;
 using System.Net.WebSockets;
 using UnityEngine;
 
-public class LineXInfo
+public class CustomLineInfo
 {
-    LineXData _lineData;
+    CustomLineData _lineData;
     AnimationCurve _lineCurve;
     float _curveMultiplier = 1;
     float _distBetweenVertices;
@@ -25,13 +25,13 @@ public class LineXInfo
     List<SpriteRenderer> _tiles = new();
     List<CustomLineModifierBase> _activeLineModifiers = new();
 
-    public LineXData LineData { get { return _lineData; } }
+    public CustomLineData LineData { get { return _lineData; } }
     public Transform LineTr {  get { return _lineTr; } }
     public List<SpriteRenderer> LineTiles { get { return _tiles; } }
     public float LineAngle { get { return _lineAngle; } }
     public float TotalDist { get { return _totalDist; } }
 
-    public LineXInfo(LineXData lineData, AnimationCurve lineCurve, float curveMultiplier, float distBetweenVertices, Vector2 initialPos, Vector2 horizontalDir, float totalDist, Func<bool> abortCondition)
+    public CustomLineInfo(CustomLineData lineData, AnimationCurve lineCurve, float curveMultiplier, float distBetweenVertices, Vector2 initialPos, Vector2 horizontalDir, float totalDist, Func<bool> abortCondition)
     {
         _lineData = lineData;
         _lineCurve = lineCurve;
@@ -101,22 +101,24 @@ public class LineXInfo
     }
     public void GenerateLineSegment(Vector2 startPosition, Vector2 endPosition, CustomLineTileInfo tileInfo)//sprite size in pixels
     {
-        float tileSize = tileInfo.isVertical ? tileInfo.spriteSize.y / 32 : tileInfo.spriteSize.x / 32;
+        float tileLength = tileInfo.tileUnitLength;
 
         Vector2 lineVector = endPosition - startPosition;
         float lineLength = lineVector.magnitude;
-        int totalTiles = (int)(lineLength / tileSize);
+        int totalTiles = (int)(lineLength / tileLength);
 
         Vector2 lineDirection = lineVector.normalized;
-        Vector2 firstTilePosition = startPosition + lineDirection * tileSize / 2;//we assume that the sprite's pivot point is centered
+        Vector2 firstTilePosition = startPosition + lineDirection * tileLength / 2;//we assume that the sprite's pivot point is centered
         float tileAngle = Mathf.Atan2(lineDirection.y, lineDirection.x);
 
         for (int i = 0; i < totalTiles; i++)
         {
             //tile GameObject generation and transform set
             var tileObj = new GameObject("LineTile " + i);
-            tileObj.transform.position = firstTilePosition + lineDirection * tileSize * i;
+            tileObj.transform.position = firstTilePosition + lineDirection * tileLength * i;
             tileObj.transform.rotation = Quaternion.Euler(0, 0, tileAngle * Mathf.Rad2Deg - 90);
+
+            tileObj.transform.localScale = tileInfo.tileTransformSize;
             tileObj.transform.parent = _lineTr;
 
             var tileRenderer = tileObj.AddComponent<SpriteRenderer>();

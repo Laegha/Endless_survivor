@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New LineData", menuName = "ScriptableObjects/LineData", order = 3)]
-public class LineXData : ScriptableObject
+public class CustomLineData : ScriptableObject
 {
     [SerializeField] CustomLineTileInfo _tileInfo;
     [SerializeField] Material _lineMaterial;

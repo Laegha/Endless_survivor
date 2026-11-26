@@ -5,10 +5,10 @@ using UnityEngine;
 public class DrawLineTowardsPlayerOnActiveEnemyBehaviour : EnemyBehaviour
 {
     new public static int maxStacks => -1;
-    [SerializeField] LineXConfig _lineConfig;
+    [SerializeField] CustomLineConfig _lineConfig;
     [SerializeField] float _startDissapearingDelay;
     [SerializeField] float _lineLength;
-    LineXInfo _drawnLineInfo;
+    CustomLineInfo _drawnLineInfo;
     float _delayTimer;
 
     public override void Initialize(EnemyBehaviour original, EnemyControl enemyControl)
@@ -28,8 +28,8 @@ public class DrawLineTowardsPlayerOnActiveEnemyBehaviour : EnemyBehaviour
         {
             Vector2 direction = PlayerControl.pc.transform.position - EnemyControl.transform.position;
             direction = direction.normalized;
-            LineXConfig contextConfig = new(_lineConfig, EnemyControl.transform.position, direction, _lineLength, () => EnemyControl == null);
-            _drawnLineInfo = LineXManager.lm.DrawLine(contextConfig);
+            CustomLineConfig contextConfig = new(_lineConfig, EnemyControl.transform.position, direction, _lineLength, () => EnemyControl == null);
+            _drawnLineInfo = CustomLineManager.lm.DrawLine(contextConfig);
         }
         _delayTimer -= Time.deltaTime;
         if (_delayTimer <= 0)
