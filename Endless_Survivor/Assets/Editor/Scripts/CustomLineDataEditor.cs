@@ -10,8 +10,6 @@ using UnityEngine;
 public class CustomLineDataEditor : Editor
 {
     Dictionary<Type, int> _modifierTypes = new Dictionary<Type, int>();
-    bool _showModifierTypes;
-
     SerializedProperty _tileInfo;
     SerializedProperty _lineMaterial;
     //SerializedProperty _lineWidth;
@@ -29,8 +27,16 @@ public class CustomLineDataEditor : Editor
         _lineStartPointAnimation = serializedObject.FindProperty("_lineStartPointAnimation");
         _lineEndPointAnimation = serializedObject.FindProperty("_lineEndPointAnimation");
         _lineModifiers = serializedObject.FindProperty("_lineModifiers");
+        if (_lineModifiers == null)
+        {
+            var data = target as LineXData;
+            data.LineModifiers = new();
+        }
+        _lineModifiers = serializedObject.FindProperty("_lineModifiers");
 
-        List<Type> modifierTypes = Utility.GetSubclassesOf(typeof(EnemyBehaviour));
+        Debug.Log(_lineModifiers + "  line modifiers");
+
+        List<Type> modifierTypes = Utility.GetSubclassesOf(typeof(CustomLineModifierBase));
         LineXData lineData = (LineXData)target;
         modifierTypes.ForEach(type => _modifierTypes.Add(type, lineData.LineModifiers.Where(behaviour => behaviour.GetType() == type).Count()));
     }
@@ -43,32 +49,28 @@ public class CustomLineDataEditor : Editor
         EditorGUILayout.PropertyField(_lineStartPointAnimation);
         EditorGUILayout.PropertyField(_lineEndPointAnimation);
 
+        serializedObject.ApplyModifiedProperties();
+        serializedObject.Update();
         LineXData lineData= (LineXData)target;
 
-        _showModifierTypes = EditorGUILayout.ToggleLeft("Show modifier types", _showModifierTypes);
 
         EditorGUILayout.LabelField("Line Modifiers");
 
-        EditorGUILayout.BeginHorizontal();
-        EditorGUILayout.PropertyField(_lineModifiers);
-        if (_showModifierTypes)
+        lineData.LineModifiers.RemoveAll(x => x == null);
+        for (int i = 0; i < lineData.LineModifiers.Count; i++)
         {
-            EditorGUILayout.BeginVertical();
-            EditorGUILayout.Space(25);
-            foreach (var modifier in lineData.LineModifiers)
+            if (_lineModifiers.arraySize <= i)
             {
-                EditorGUILayout.LabelField(modifier.GetType().Name);
+                break;
             }
-            EditorGUILayout.EndVertical();
-
+            SerializedProperty behaviourProp = _lineModifiers.GetArrayElementAtIndex(i);
+            if (behaviourProp != null)
+                EditorGUILayout.PropertyField(behaviourProp, new GUIContent(lineData.LineModifiers[i].GetType().Name), true);
         }
-        EditorGUILayout.EndHorizontal();
-        serializedObject.ApplyModifiedProperties();
-        serializedObject.Update();
 
+        //SyncBehaviourTypes(lineData);
 
-        SyncBehaviourTypes(lineData);
-
+        EditorGUILayout.BeginHorizontal();
         if (GUILayout.Button("Add Modifier"))
         {
             GenericMenu menu = new GenericMenu();
@@ -85,25 +87,30 @@ public class CustomLineDataEditor : Editor
                 {
                     CustomLineModifierBase newModifier = (CustomLineModifierBase)Activator.CreateInstance(type.Key);
                     lineData.LineModifiers.Add(newModifier);
+                    _modifierTypes[type.Key]++;
                     EditorUtility.SetDirty(lineData);
                 });
             }
             menu.ShowAsContext();
         }
+        if (GUILayout.Button("Remove Modifier"))
+        {
+            GenericMenu menu = new GenericMenu();
+            foreach (var modifier in lineData.LineModifiers)
+            {
+                menu.AddItem(new GUIContent(modifier.GetType().Name), false, () =>
+                {
+                    lineData.LineModifiers.Remove(modifier);
+                    _modifierTypes[modifier.GetType()]--;
+                    EditorUtility.SetDirty(lineData);
+                });
+            }
+            menu.ShowAsContext();
+        }
+        EditorGUILayout.EndHorizontal();
+
         serializedObject.ApplyModifiedProperties();
+        serializedObject.Update();
     }
 
-    private void SyncBehaviourTypes(LineXData lineData)
-    {
-        foreach (var key in new List<Type>(_modifierTypes.Keys))
-        {
-            _modifierTypes[key]--;
-        }
-
-        foreach (var modifier in lineData.LineModifiers)
-        {
-            if (modifier == null) continue;
-            _modifierTypes[modifier.GetType()]++;
-        }
-    }
 }
