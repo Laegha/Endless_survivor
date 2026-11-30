@@ -13,10 +13,9 @@ MonoBehaviour:
   m_Name: EnemyProyectilePreviewLine
   m_EditorClassIdentifier: 
   _tileInfo:
-    tileSprite: {fileID: 21300000, guid: 02ffc066e798c4a419c8c83bf7fcbd4c, type: 3}
-    tileSize: {x: 0.2, y: 2}
+    tileSprite: {fileID: 21300000, guid: e1fed3bf8e4a37444a550ff919c63c78, type: 3}
+    tileSize: {x: 1, y: 1}
     isVertical: 0
-  _tileObj: {fileID: 4742338322704896053, guid: e534446266600b044b8035a04ef02fe2, type: 3}
   _lineMaterial: {fileID: 2100000, guid: 3aff8225cca277640bac700d11923ef5, type: 2}
   _lineWidth:
     serializedVersion: 2
@@ -49,3 +48,6 @@ MonoBehaviour:
         _tileDissapearingMaterial: {fileID: 2100000, guid: 3aff8225cca277640bac700d11923ef5, type: 2}
         _lineLinearDissapearSpeed: 0
         _dissapearOnStart: 0
+        _testObj: {fileID: 6492485850675364019, guid: 9a01ff245cf574e47b528e23f1a6e54a, type: 3}
+        _testStartPos: {x: 0, y: 0}
+        _testDirection: {x: 0, y: 0}
