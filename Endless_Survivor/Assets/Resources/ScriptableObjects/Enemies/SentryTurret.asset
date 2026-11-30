@@ -116,7 +116,7 @@ MonoBehaviour:
         _firePointDist: 0.3
         _proyectileRotationOffset: 0
         _proyectileData:
-          _proyectileSpeed: 5
+          _proyectileSpeed: 10
           _proyectileSpread: 10
           _proyectileAnim:
             _animationName: Proyectile
@@ -135,7 +135,7 @@ MonoBehaviour:
             _minPitchVariation: 0
             _maxPitchVariation: 0
         _lineConfig:
-          _lineData: {fileID: 11400000, guid: 39f206d10e817074c857b943ed1b876c, type: 2}
+          _lineData: {fileID: 11400000, guid: fd24cb4b2e8693944beb785a75e33ff3, type: 2}
           _lineCurve:
             serializedVersion: 2
             m_Curve:
@@ -161,7 +161,6 @@ MonoBehaviour:
             m_PostInfinity: 2
             m_RotationOrder: 4
           _curveMultiplier: 0
-          _lineDissapearSpeed: 5
           _distBetweenVertices: 1
         _onShootSFX:
           _possibleSounds:

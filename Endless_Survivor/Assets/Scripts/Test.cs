@@ -1,22 +1,31 @@
 using System;
 using System.Collections.Generic;
+using System.IO.Pipes;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class Test : MonoBehaviour
 {
-    [SerializeField] TextMeshProUGUI _masterVolumeText;
-    [SerializeField] TextMeshProUGUI _sfxVolumeText;
-    [SerializeField] TextMeshProUGUI _musicVolumeText;
-    [SerializeField] GameObject _controlsObj;
-    [SerializeField] GameObject _crtObj;
-    public void SetValues()
+    [SerializeField] Sprite sprite;
+    [SerializeField] Material material;
+    [SerializeField] GameObject test;
+    private void Start()
     {
-        _masterVolumeText.text = Application.persistentDataPath;    
-    }
-    private void Update()
-    {
+        var tileObj = new GameObject("LineTile ");
+        tileObj.transform.position = transform.position;
+        tileObj.transform.rotation = Quaternion.Euler(0, 0, 0);
 
+        tileObj.transform.localScale = Vector3.one;
+        tileObj.transform.parent = transform;
+
+        var tileRenderer = tileObj.AddComponent<SpriteRenderer>();
+        tileRenderer.sprite = sprite;
+
+        Material newTileMaterial = new(material);
+        tileRenderer.material = newTileMaterial;
+        newTileMaterial.SetFloat("_Angle", 0);
+        newTileMaterial.SetFloat("_Threshold", 0);
     }
 }

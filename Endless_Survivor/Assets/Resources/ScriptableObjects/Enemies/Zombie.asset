@@ -226,7 +226,6 @@ MonoBehaviour:
             m_PostInfinity: 2
             m_RotationOrder: 4
           _curveMultiplier: 0
-          _lineDissapearSpeed: 8
           _distBetweenVertices: 1
         _onDashSFX:
           _possibleSounds:

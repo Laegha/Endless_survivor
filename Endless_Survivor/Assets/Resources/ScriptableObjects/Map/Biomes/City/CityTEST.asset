@@ -40,9 +40,11 @@ MonoBehaviour:
   _possibleSupportObjectsPerTile: []
   _biomeEnemies:
   - _rouletteElement:
-      enemyData: {fileID: 11400000, guid: b2ea510b9cdcf96459468d6300a1b331, type: 2}
+      enemyData: {fileID: 11400000, guid: 25f517c4ef759734d92bb3cce1899c64, type: 2}
       _spawnIntensity: 0
     _chance: 1
+  _bossInvokerPointerIcon: {fileID: 0}
+  _bossInvokerPointerColor: {r: 0, g: 0, b: 0, a: 0}
   _bossInvokerAnimation:
     _animationName: Idle
     _frames:

@@ -9,36 +9,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aca544eaf35e32349aea7e23a5b5e336, type: 3}
+  m_Script: {fileID: 11500000, guid: c9abecf111168c247a08f32b6f7c7c05, type: 3}
   m_Name: GrenadePreviewLine
   m_EditorClassIdentifier: 
-  _lineMaterial: {fileID: 2100000, guid: c58912844e3291f4aa3bb769295f4dee, type: 2}
+  _tileInfo:
+    tileSprite: {fileID: 21300000, guid: 02ffc066e798c4a419c8c83bf7fcbd4c, type: 3}
+    tileSize: {x: 0.2, y: 0.2}
+    isVertical: 0
+  _lineMaterial: {fileID: 0}
   _lineWidth:
     serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
+    m_Curve: []
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  _lineWidthMultiplier: 0.1
-  _lineRenderOffset: 1000
+  _lineWidthMultiplier: 0
+  _lineRenderOffset: 0
   _lineStartPointAnimation:
     _animationName: 
     _frames: []
@@ -51,3 +37,14 @@ MonoBehaviour:
     _framesPerSecond: 0
     _endAnimationOnEnd: 0
     _priority: 0
+  _lineModifiers:
+  - rid: 6708445402069991424
+  references:
+    version: 2
+    RefIds:
+    - rid: 6708445402069991424
+      type: {class: DissapearOverTimeLineModifier, ns: , asm: Assembly-CSharp}
+      data:
+        _tileDissapearingMaterial: {fileID: 2100000, guid: c58912844e3291f4aa3bb769295f4dee, type: 2}
+        _lineLinearDissapearSpeed: 0
+        _dissapearOnStart: 0

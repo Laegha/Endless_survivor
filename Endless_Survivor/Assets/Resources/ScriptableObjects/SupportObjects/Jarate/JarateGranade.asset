@@ -88,7 +88,7 @@ MonoBehaviour:
           m_PreInfinity: 2
           m_PostInfinity: 2
           m_RotationOrder: 4
-        _trayectoryPreviewLineData: {fileID: 11400000, guid: e090d62b49fc1cc4bade0fdb3b91a3ef, type: 2}
+        _trayectoryPreviewLineData: {fileID: 11400000, guid: cdec538ca26dbb94197c346331be6a02, type: 2}
         _distBetweenPreviewVertices: 0.05
     - rid: 7757969562384465921
       type: {class: ApplyEnemyStatusEffectOnAreaOnDestroySupportObjBehaviour, ns: , asm: Assembly-CSharp}
@@ -97,4 +97,3 @@ MonoBehaviour:
         - {fileID: 11400000, guid: 811a886b1a991f143afa6d7ce4cfa3f8, type: 2}
         _applicationRadius: 4
         _applicationParticles: {fileID: 2751937218881223315, guid: 0dba83e094165e54192419c27032d0e0, type: 3}
-        _particlesDuration: 3

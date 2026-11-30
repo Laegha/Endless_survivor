@@ -38,5 +38,9 @@ public class CustomLineManager : MonoBehaviour
                 _standbyLines.RemoveAll(x => x.Item1 == lineCondition.Item1);
             }
         }
+        foreach (var lineCondition in _standbyLines)
+        {
+            lineCondition.Item1.UpdateModifiers();
+        }
     }
 }

@@ -105,7 +105,7 @@ public class CustomLineInfo
 
         Vector2 lineVector = endPosition - startPosition;
         float lineLength = lineVector.magnitude;
-        int totalTiles = (int)(lineLength / tileLength);
+        int totalTiles = (int)(lineLength / tileLength) + 1;//add an extra tile to ensure it connects with the next segment
 
         Vector2 lineDirection = lineVector.normalized;
         Vector2 firstTilePosition = startPosition + lineDirection * tileLength / 2;//we assume that the sprite's pivot point is centered
@@ -115,15 +115,17 @@ public class CustomLineInfo
         {
             //tile GameObject generation and transform set
             var tileObj = new GameObject("LineTile " + i);
+            tileObj.transform.parent = _lineTr;
+
             tileObj.transform.position = firstTilePosition + lineDirection * tileLength * i;
             tileObj.transform.rotation = Quaternion.Euler(0, 0, tileAngle * Mathf.Rad2Deg - 90);
 
             tileObj.transform.localScale = tileInfo.tileTransformSize;
-            tileObj.transform.parent = _lineTr;
 
             var tileRenderer = tileObj.AddComponent<SpriteRenderer>();
+            //var tileRenderer = tileObj.GetComponent<SpriteRenderer>();
             tileRenderer.sprite = tileInfo.tileSprite;
-            tileRenderer.material = _lineData.LineMaterial;
+            tileRenderer.material = new(_lineData.LineMaterial);
             var tileSpriteSorter = tileObj.AddComponent<RendererSortingByY>();
             tileSpriteSorter.AffectedRenderers = new SpriteRenderer[] { tileRenderer };
             //create tile object and add it to the list
@@ -138,10 +140,10 @@ public class CustomLineInfo
 
         activeModifier.OnStart?.Invoke();
     }
-    void UpdateModifiers()
+    public void UpdateModifiers()
     {
-        //var modifiersCopy = new List<CustomLineModifierBase>(_activeLineModifiers);
-        foreach (var modifier in _activeLineModifiers)
+        var modifiersCopy = new List<CustomLineModifierBase>(_activeLineModifiers);
+        foreach (var modifier in modifiersCopy)
         {
             modifier.OnUpdate?.Invoke();
         }

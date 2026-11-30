@@ -70,7 +70,6 @@ public class ShootPlayerEnemyBehaviour : EnemyBehaviour
             CustomLineConfig lineConfig = new(_lineConfig, shootingPosition, proyectileDir, proyectileDist, () => proyectile == null);
             var previewLineInfo = CustomLineManager.lm.DrawLine(lineConfig);
             var lineDissapearModifier = previewLineInfo.GetModifierByType<DissapearOverTimeLineModifier>();
-            Debug.Log("LINE DISSAPEAR MODIFIER " +  lineDissapearModifier);
             if (lineDissapearModifier != null)
             {
                 lineDissapearModifier.LineDissapearSpeed = () => _proyectileData.ProyectileSpeed;
