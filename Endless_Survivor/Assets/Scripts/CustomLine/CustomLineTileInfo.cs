@@ -31,7 +31,7 @@ public class CustomLineTileInfo
     {
         get
         {
-            return tilePixelSize / tileSprite.pixelsPerUnit;
+            return new Vector2(tileSprite.texture.width, tileSprite.texture.height) / tileSprite.pixelsPerUnit;
         }
     }
     public Vector2 tileTransformSize
