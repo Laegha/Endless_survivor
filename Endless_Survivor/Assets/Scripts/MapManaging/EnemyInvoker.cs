@@ -63,7 +63,7 @@ public class EnemyInvoker : MonoBehaviour
         Vector2 myTilePos = new(Mathf.Floor(transform.position.x), Mathf.Floor(transform.position.y));
         Tile myTile = MapManager.mm.GenerationHandler.TileMatrix[myTilePos][0];
         EnemyData spawningEnemy = _spawningEnemies[0].enemyInvokationInfo.InvokedEnemy;
-        var biomeTiles = MapManager.mm.LoadedTiles.Where(tile => tile.TileBiome == myTile.TileBiome).ToList();
+        var biomeTiles = MapManager.mm.LoadedTiles.Where(tile => tile.TileBiome == myTile.TileBiome && !tile.IsWall).ToList();
         var spawnTile = biomeTiles[UnityEngine.Random.Range(0, biomeTiles.Count)];
         var spawnedEnemy = EnemySpawnManager.esm.SpawnEnemy(spawnTile, spawningEnemy);
 

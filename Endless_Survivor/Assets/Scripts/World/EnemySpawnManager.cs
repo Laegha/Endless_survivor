@@ -76,6 +76,16 @@ public class EnemySpawnManager : MonoBehaviour
     public GameObject SpawnEnemy(Tile enemySpawnTile, EnemyData enemyData)
     {
         GameObject enemy = Instantiate(GameManager.gm.prefabHolder.Prefabs["Enemy"], enemySpawnTile.transform.position, Quaternion.identity);
+        Vector2[] directions = new Vector2[4] {Vector2.up, Vector2.right, Vector2.down, Vector2.left};
+        foreach (var direction in directions)
+        {
+            float minDist = (enemyData.ColliderSize * direction).magnitude / 2;
+            var hit = Physics2D.Raycast(enemy.transform.position, direction, minDist, LayerMask.NameToLayer("Map"));
+            if(!hit)
+                continue;
+            enemy.transform.position += (Vector3)direction * minDist;
+        }
+
         enemyData.TransferEnemyData(enemy);
         EnemyControl enemyControl = enemy.GetComponent<EnemyControl>();
         _onEnemySpawned?.Invoke(enemyControl);
