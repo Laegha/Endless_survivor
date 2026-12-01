@@ -6,5 +6,9 @@
   {
     "versionNum": 0.2,
     "versionUpdateMode": 2
+  },
+  {
+    "versionNum": 0.3,
+    "versionUpdateMode": 1
   }
 ]
