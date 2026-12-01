@@ -747,10 +747,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1205214543}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9efe3fbb9a3b303498de92ae83c52ec8, type: 3}
+  m_Script: {fileID: 11500000, guid: a29877924284f08468b3a7bef6f0480a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _linePrefab: {fileID: 3170957151181256545, guid: 6f00de80f38ceec44a2011baf7ffc18c, type: 3}
 --- !u!4 &1205214545
 Transform:
   m_ObjectHideFlags: 0
