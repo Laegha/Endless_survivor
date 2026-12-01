@@ -24,7 +24,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   _lineWidthMultiplier: 0
-  _lineRenderOffset: 0
+  _lineRenderOffset: -60
   _lineStartPointAnimation:
     _animationName: 
     _frames: []

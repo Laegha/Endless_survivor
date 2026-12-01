@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _tileInfo:
     tileSprite: {fileID: 21300000, guid: e1fed3bf8e4a37444a550ff919c63c78, type: 3}
-    tileSize: {x: 0.85, y: 1}
+    tileSize: {x: 1.2, y: 1}
     isVertical: 0
   _lineMaterial: {fileID: 0}
   _lineWidth:
@@ -24,7 +24,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   _lineWidthMultiplier: 0
-  _lineRenderOffset: 0
+  _lineRenderOffset: -70
   _lineStartPointAnimation:
     _animationName: 
     _frames: []

@@ -58,7 +58,7 @@ MonoBehaviour:
           _framesPerSecond: 9
           _endAnimationOnEnd: 0
           _priority: 0
-        _attackFrame: 1
+        _attackFrame: 2
         _attackSFX:
           _possibleSounds:
           - {fileID: 8300000, guid: 6f5ec8bbc18e9f14bab96fbe4472347b, type: 3}
