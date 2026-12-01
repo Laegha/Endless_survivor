@@ -17,9 +17,9 @@ MonoBehaviour:
   - rid: 909968409856835586
   - rid: 909968409856835587
   - rid: 909968409856835590
-  - rid: 1210556843742199808
+  - rid: 5463754794211999744
   _idleAnimation:
-    _animationName: Sing
+    _animationName: Idle
     _frames:
     - {fileID: -1292578597, guid: ed5d17b13eb72dc4aa41370c66283216, type: 3}
     - {fileID: 2084081353, guid: ed5d17b13eb72dc4aa41370c66283216, type: 3}
@@ -107,15 +107,70 @@ MonoBehaviour:
         _areaName: AreaIdentifier
         _buffData: {fileID: 11400000, guid: 5e5487d0b7545e64fb66fabc0ecf2c56, type: 2}
         _buffDurationAfterLeavingArea: 5
-    - rid: 1210556843742199808
-      type: {class: FollowPlayerSupportObjBehaviour, ns: , asm: Assembly-CSharp}
+    - rid: 5463754794211999744
+      type: {class: FollowPlayerInRowSupportObjBehaviour, ns: , asm: Assembly-CSharp}
       data:
-        _movingAnimation:
-          _animationName: 
-          _frames: []
-          _framesPerSecond: 0
+        _rowData: {fileID: 11400000, guid: b583fbc12ff5a5947adfa3dbb56d7f9d, type: 2}
+        _idleAnimation:
+          _animationName: Sing
+          _frames:
+          - {fileID: -1292578597, guid: ed5d17b13eb72dc4aa41370c66283216, type: 3}
+          - {fileID: 2084081353, guid: ed5d17b13eb72dc4aa41370c66283216, type: 3}
+          _framesPerSecond: 6
           _endAnimationOnEnd: 0
-          _priority: 0
-        _playerPosOffset: {x: 0, y: 0}
-        _speedLessThanPlayer: 0
-        _stopDist: 0
+          _priority: 1
+        _movingAnimations:
+          _upAnimation:
+            _animationName: MoveUp
+            _frames:
+            - {fileID: -1480885057, guid: 2da1ec53bc2c4d746a46ad3ee93e9291, type: 3}
+            - {fileID: 1077343639, guid: 2da1ec53bc2c4d746a46ad3ee93e9291, type: 3}
+            - {fileID: -1332323520, guid: 2da1ec53bc2c4d746a46ad3ee93e9291, type: 3}
+            - {fileID: 507930986, guid: 2da1ec53bc2c4d746a46ad3ee93e9291, type: 3}
+            - {fileID: 990395475, guid: 2da1ec53bc2c4d746a46ad3ee93e9291, type: 3}
+            - {fileID: -1459751480, guid: 2da1ec53bc2c4d746a46ad3ee93e9291, type: 3}
+            - {fileID: 1302894574, guid: 2da1ec53bc2c4d746a46ad3ee93e9291, type: 3}
+            - {fileID: -1978830849, guid: 2da1ec53bc2c4d746a46ad3ee93e9291, type: 3}
+            _framesPerSecond: 8
+            _endAnimationOnEnd: 0
+            _priority: 2
+          _rightAnimation:
+            _animationName: MoveRight
+            _frames:
+            - {fileID: -1789996797, guid: 5678d32e6ff228c4b97645ca1808d354, type: 3}
+            - {fileID: -198572617, guid: 5678d32e6ff228c4b97645ca1808d354, type: 3}
+            - {fileID: 202382110, guid: 5678d32e6ff228c4b97645ca1808d354, type: 3}
+            - {fileID: -2070727982, guid: 5678d32e6ff228c4b97645ca1808d354, type: 3}
+            - {fileID: 214134897, guid: 5678d32e6ff228c4b97645ca1808d354, type: 3}
+            - {fileID: -299485778, guid: 5678d32e6ff228c4b97645ca1808d354, type: 3}
+            - {fileID: -1987964886, guid: 5678d32e6ff228c4b97645ca1808d354, type: 3}
+            _framesPerSecond: 8
+            _endAnimationOnEnd: 0
+            _priority: 2
+          _downAnimation:
+            _animationName: MoveDown
+            _frames:
+            - {fileID: -246291075, guid: 3cbf0f576e03b3e4898916d107c14806, type: 3}
+            - {fileID: -186656316, guid: 3cbf0f576e03b3e4898916d107c14806, type: 3}
+            - {fileID: -425413011, guid: 3cbf0f576e03b3e4898916d107c14806, type: 3}
+            - {fileID: 1796156413, guid: 3cbf0f576e03b3e4898916d107c14806, type: 3}
+            - {fileID: -1645148737, guid: 3cbf0f576e03b3e4898916d107c14806, type: 3}
+            - {fileID: 630929460, guid: 3cbf0f576e03b3e4898916d107c14806, type: 3}
+            - {fileID: 1870671351, guid: 3cbf0f576e03b3e4898916d107c14806, type: 3}
+            - {fileID: -1879108574, guid: 3cbf0f576e03b3e4898916d107c14806, type: 3}
+            _framesPerSecond: 8
+            _endAnimationOnEnd: 0
+            _priority: 2
+          _leftAnimation:
+            _animationName: MoveLeft
+            _frames:
+            - {fileID: 625225234, guid: cc6290bbcb2279c4bbc45430639dac0a, type: 3}
+            - {fileID: 637776645, guid: cc6290bbcb2279c4bbc45430639dac0a, type: 3}
+            - {fileID: -1724486267, guid: cc6290bbcb2279c4bbc45430639dac0a, type: 3}
+            - {fileID: -1953615427, guid: cc6290bbcb2279c4bbc45430639dac0a, type: 3}
+            - {fileID: 390456180, guid: cc6290bbcb2279c4bbc45430639dac0a, type: 3}
+            - {fileID: 937491689, guid: cc6290bbcb2279c4bbc45430639dac0a, type: 3}
+            - {fileID: -1403462620, guid: cc6290bbcb2279c4bbc45430639dac0a, type: 3}
+            _framesPerSecond: 8
+            _endAnimationOnEnd: 0
+            _priority: 2
