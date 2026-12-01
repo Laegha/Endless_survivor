@@ -129,6 +129,7 @@ public class CustomLineInfo
                 tileRenderer.material = new(_lineData.LineMaterial);
             var tileSpriteSorter = tileObj.AddComponent<RendererSortingByY>();
             tileSpriteSorter.AffectedRenderers = new SpriteRenderer[] { tileRenderer };
+            tileSpriteSorter.Offset = _lineData.LineRenderOffset;
             //create tile object and add it to the list
             _tiles.Add(tileRenderer);
         }
