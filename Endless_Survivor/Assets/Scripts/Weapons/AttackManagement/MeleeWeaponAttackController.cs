@@ -97,10 +97,11 @@ public class MeleeWeaponAttackController : WeaponAttackController
         //OverrideAttackCooldown(Mathf.Clamp(AttackCooldown, attackAnimDuration, AttackCooldown));//ensuring that the attack can't  be faster than the animation to avoid visual glitches
         _currHandMover = null;
         GameManager.gm.DelayAction(attackAnimDuration, () => {ReturnToOriginalPos();/* UnPauseAttackCooldown();*/ }, () => WeaponControl == null);
-        GameManager.gm.RoutineRunner(StuckHandInAttackPos(() => (Vector2)enemy.position - handPosRelatedToEnemy - handPosRelatedToEnemy.normalized * _weaponStopDist, attackAnimDuration, enemy));
+        GameManager.gm.RoutineRunner(StuckHandInAttackPos(() => HandPosStuckToEnemy(enemy, handPosRelatedToEnemy), WeaponControl.transform.rotation, attackAnimDuration, enemy));
         WeaponControl.WeaponAim.SetTargetOverride(enemy, attackAnimDuration);
     }
-    IEnumerator StuckHandInAttackPos(Func<Vector2 >attackPos, float attackDuration, Transform enemy)
+    Vector2 HandPosStuckToEnemy(Transform enemy, Vector2 handRelativePos) => (Vector2)enemy.position - handRelativePos - handRelativePos.normalized * _weaponStopDist;
+    IEnumerator StuckHandInAttackPos(Func<Vector2> attackPos, Quaternion weaponRotation, float attackDuration, Transform enemy)
     {
         float lapsedTime = 0;
         while(lapsedTime < attackDuration)
@@ -109,6 +110,7 @@ public class MeleeWeaponAttackController : WeaponAttackController
             if (_hand == null || enemy == null /*|| WeaponControl.WeaponAim.CurrTrackingEnemyHit.collider?.transform.root.gameObject != originalTrackingEnemy*/)
                 yield break;
             lapsedTime += Time.deltaTime;
+            WeaponControl.transform.rotation = weaponRotation;
             _hand.position = (attackPos());
         }
     }
