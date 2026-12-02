@@ -15,7 +15,7 @@ MonoBehaviour:
   _initialHP: 500
   _referenceSizeSprite: {fileID: 0}
   _renderSortingOffset: 0
-  _knockbackResistance: 0
+  _knockbackResistance: 100
   _colliderSize: {x: 1.5, y: 1}
   _colliderOffset: {x: 0, y: -0.4}
   _colliderDirection: 0
@@ -25,8 +25,8 @@ MonoBehaviour:
   - rid: 2454942439853522947
   - rid: 2454942439853522945
   - rid: 2454942439853522946
-  - rid: 2454942537982672896
-  - rid: 2454942537982672898
+  - rid: 5463754814322638848
+  - rid: 5463754814322638849
   - rid: 2454942537982672897
   - rid: 2454942537982672899
   - rid: 2454942544126803968
@@ -73,8 +73,8 @@ MonoBehaviour:
         _behaviourId: OverTimeTriggerMove
         _overrideBehaviours: []
         _timeBetweenTriggering:
-          min: 5
-          max: 5
+          min: 3.5
+          max: 3.5
         _triggeredBehaviours:
         - DuringTimeTriggerMove
     - rid: 2454942439853522947
@@ -129,76 +129,19 @@ MonoBehaviour:
         _speed:
           min: 5
           max: 5
-    - rid: 2454942537982672896
-      type: {class: AccelerateToPlayerWhileActiveEnemyBehaviour, ns: , asm: Assembly-CSharp}
-      data:
-        _behaviourId: AccelerateToPlayer
-        _overrideBehaviours:
-        - MoveSideways
-        - OverTimeTriggerShootStart
-        _acceleration: 3
-        _initialSpeed: 3
-        _maxSpeed: 6.5
-        _instantStopOnUnactive: 1
-        _deacceleration: 0
-        _movingAnimations:
-          _upAnimation:
-            _animationName: 
-            _frames: []
-            _framesPerSecond: 0
-            _endAnimationOnEnd: 0
-            _priority: 0
-          _rightAnimation:
-            _animationName: RightAccelerate
-            _frames:
-            - {fileID: -1389349972, guid: 56292bcee2e14494c8a169dc1f114168, type: 3}
-            - {fileID: 1789231079, guid: 56292bcee2e14494c8a169dc1f114168, type: 3}
-            - {fileID: -969481422, guid: 56292bcee2e14494c8a169dc1f114168, type: 3}
-            - {fileID: 1611655795, guid: 56292bcee2e14494c8a169dc1f114168, type: 3}
-            - {fileID: 1015469591, guid: 56292bcee2e14494c8a169dc1f114168, type: 3}
-            _framesPerSecond: 25
-            _endAnimationOnEnd: 0
-            _priority: 2
-          _downAnimation:
-            _animationName: 
-            _frames: []
-            _framesPerSecond: 0
-            _endAnimationOnEnd: 0
-            _priority: 0
-          _leftAnimation:
-            _animationName: LeftAccelerate
-            _frames:
-            - {fileID: -1789361882, guid: 89da1fba13a29bd42be8b5a25eb54cfe, type: 3}
-            - {fileID: -2089277684, guid: 89da1fba13a29bd42be8b5a25eb54cfe, type: 3}
-            - {fileID: 1522341431, guid: 89da1fba13a29bd42be8b5a25eb54cfe, type: 3}
-            - {fileID: -2075737688, guid: 89da1fba13a29bd42be8b5a25eb54cfe, type: 3}
-            - {fileID: 650534251, guid: 89da1fba13a29bd42be8b5a25eb54cfe, type: 3}
-            _framesPerSecond: 25
-            _endAnimationOnEnd: 0
-            _priority: 2
     - rid: 2454942537982672897
       type: {class: TriggerBehavioursOnPlayerWithinAngleEnemyBehaviour, ns: , asm: Assembly-CSharp}
       data:
         _behaviourId: AngleTriggerAccel
         _overrideBehaviours: []
         _triggeredBehaviours:
-        - DuringTimeTriggerAccel
+        - DashToPlayer
         - CooldownAngle
         _triggeringAngles:
-        - _minAngle: -15
-          _maxAngle: 15
-        - _minAngle: 165
-          _maxAngle: 195
-    - rid: 2454942537982672898
-      type: {class: TriggerBehavioursDuringTimeEnemyBehaviour, ns: , asm: Assembly-CSharp}
-      data:
-        _behaviourId: DuringTimeTriggerAccel
-        _overrideBehaviours: []
-        _behavioursToTrigger:
-        - AccelerateToPlayer
-        _duration:
-          min: 3
-          max: 3
+        - _minAngle: -2.5
+          _maxAngle: 2.5
+        - _minAngle: 177.5
+          _maxAngle: 182.5
     - rid: 2454942537982672899
       type: {class: TriggerBehavioursDuringTimeEnemyBehaviour, ns: , asm: Assembly-CSharp}
       data:
@@ -249,7 +192,7 @@ MonoBehaviour:
         _overrideBehaviours: []
         _damage: 6
         _proyectileLifetime: 3
-        _firePointDist: 1.5
+        _firePointDist: 0.8
         _proyectileRotationOffset: 0
         _proyectileData:
           _proyectileSpeed: 5
@@ -311,7 +254,7 @@ MonoBehaviour:
       data:
         _behaviourId: DuringTimeTriggerShoot
         _overrideBehaviours:
-        - AccelerateToPlayer
+        - AngleTriggerAccel
         - MoveSideways
         _behavioursToTrigger:
         - OverTimeActiveTriggerShoot(fire rate)
@@ -376,8 +319,8 @@ MonoBehaviour:
         _behaviourId: OverTimeTriggerShootStart
         _overrideBehaviours: []
         _timeBetweenTriggering:
-          min: 8
-          max: 12
+          min: 4
+          max: 7
         _triggeredBehaviours:
         - AnimationTriggerShoot
     - rid: 2454942544126803974
@@ -422,3 +365,104 @@ MonoBehaviour:
             _framesPerSecond: 0
             _endAnimationOnEnd: 0
             _priority: 0
+    - rid: 5463754814322638848
+      type: {class: DashTowardsPlayerEnemyBehaviour, ns: , asm: Assembly-CSharp}
+      data:
+        _behaviourId: DashToPlayer
+        _overrideBehaviours:
+        - MoveSideways
+        - DuringTimeTriggerShoot
+        _warmupTime: 1.2
+        _dashSpeed: 15
+        _dashDistance: 10
+        _dashForcePriority: 5
+        _dashAnimations:
+          _upAnimation:
+            _animationName: 
+            _frames: []
+            _framesPerSecond: 0
+            _endAnimationOnEnd: 0
+            _priority: 0
+          _rightAnimation:
+            _animationName: RightAccelerate
+            _frames:
+            - {fileID: -1389349972, guid: 56292bcee2e14494c8a169dc1f114168, type: 3}
+            - {fileID: 1789231079, guid: 56292bcee2e14494c8a169dc1f114168, type: 3}
+            - {fileID: -969481422, guid: 56292bcee2e14494c8a169dc1f114168, type: 3}
+            - {fileID: 1611655795, guid: 56292bcee2e14494c8a169dc1f114168, type: 3}
+            - {fileID: 1015469591, guid: 56292bcee2e14494c8a169dc1f114168, type: 3}
+            _framesPerSecond: 30
+            _endAnimationOnEnd: 0
+            _priority: 2
+          _downAnimation:
+            _animationName: 
+            _frames: []
+            _framesPerSecond: 0
+            _endAnimationOnEnd: 0
+            _priority: 0
+          _leftAnimation:
+            _animationName: LeftAccelerate
+            _frames:
+            - {fileID: -1789361882, guid: 89da1fba13a29bd42be8b5a25eb54cfe, type: 3}
+            - {fileID: -2089277684, guid: 89da1fba13a29bd42be8b5a25eb54cfe, type: 3}
+            - {fileID: 1522341431, guid: 89da1fba13a29bd42be8b5a25eb54cfe, type: 3}
+            - {fileID: -2075737688, guid: 89da1fba13a29bd42be8b5a25eb54cfe, type: 3}
+            - {fileID: 650534251, guid: 89da1fba13a29bd42be8b5a25eb54cfe, type: 3}
+            _framesPerSecond: 30
+            _endAnimationOnEnd: 0
+            _priority: 2
+        _dashParticles: {fileID: 0}
+        _particlesDuration: 0
+        _particlesFollowEnemy: 0
+        _dashPreviewLineConfig:
+          _lineData: {fileID: 11400000, guid: b2da2045c94fe37499d721770dbea5a8, type: 2}
+          _lineCurve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 34
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 34
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          _curveMultiplier: 0
+          _distBetweenVertices: 1
+        _onDashSFX:
+          _possibleSounds: []
+          _volume: 1
+          _minPitchVariation: 0
+          _maxPitchVariation: 0
+    - rid: 5463754814322638849
+      type: {class: TriggerBehaviourAfterMaterialFlashingEnemyBehaviour, ns: , asm: Assembly-CSharp}
+      data:
+        _behaviourId: AfterFlashingTriggerDash
+        _overrideBehaviours:
+        - MoveSideways
+        - DuringTimeTriggerShoot
+        _behavioursToTrigger: []
+        _flashingOverride:
+          authority: 5
+          material: {fileID: 2100000, guid: 0f114318c7108f54a9c87670f18baf5c, type: 2}
+        _flashingRate: 0.1
+        _flashingDuration: 0.8
+        _onFlashingStartSFX:
+          _possibleSounds:
+          - {fileID: 8300000, guid: 79ec400cfdcbedc4cbdad220b2478881, type: 3}
+          _volume: 1
+          _minPitchVariation: 0
+          _maxPitchVariation: 0
