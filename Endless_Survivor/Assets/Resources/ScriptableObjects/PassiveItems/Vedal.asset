@@ -16,17 +16,36 @@ MonoBehaviour:
   _itemDescript: He kind of just sits around... maybe you should shoot him
   _itemSprite: {fileID: -839934344, guid: 9348cc9f6dd8b654287639c4e597a1d4, type: 3}
   _itemMaxCopies: -1
+  _unremovableItem: 0
   _itemOverrides: []
   _itemBehaviours:
-  - rid: 575471762015256577
+  - rid: 5463754814322638850
+  - rid: 5463754814322638851
   _itemPools: 5
   references:
     version: 2
     RefIds:
-    - rid: 575471762015256577
-      type: {class: SpawnSupportObjectsItemBehaviour, ns: , asm: Assembly-CSharp}
+    - rid: 5463754814322638850
+      type: {class: ActivateOnStartItemBehaviour, ns: , asm: Assembly-CSharp}
       data:
-        _behaviourId: 
-        _spawnedObjects:
-        - generic: {fileID: 11400000, guid: 5588e56434073af489052bb936e7a178, type: 2}
-          num: 1
+        _behaviourId: ActivateOnStart
+        _activatingIds:
+        - CreateObj
+    - rid: 5463754814322638851
+      type: {class: CreateSupportObjsNearPlayerOnActivatePassiveItemBehaviour, ns: , asm: Assembly-CSharp}
+      data:
+        _behaviourId: CreateObj
+        _createdSupportObjs:
+        - {fileID: 11400000, guid: 5588e56434073af489052bb936e7a178, type: 2}
+        _createdObjsPattern:
+          rid: 5463754814322638853
+        _distanceToPlayer:
+          min: 1
+          max: 1.2
+    - rid: 5463754814322638853
+      type: {class: ICirclePattern, ns: , asm: Assembly-CSharp}
+      data:
+        _radius: 0
+        _startAngle: 0
+        _fitCircle: 0
+        _angleStep: 0

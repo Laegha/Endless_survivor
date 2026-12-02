@@ -19,15 +19,33 @@ MonoBehaviour:
   _unremovableItem: 0
   _itemOverrides: []
   _itemBehaviours:
-  - rid: 281716023266115585
+  - rid: 5463754814322638867
+  - rid: 5463754814322638868
   _itemPools: 0
   references:
     version: 2
     RefIds:
-    - rid: 281716023266115585
-      type: {class: SpawnSupportObjectsItemBehaviour, ns: , asm: Assembly-CSharp}
+    - rid: 5463754814322638867
+      type: {class: ActivateOnStartItemBehaviour, ns: , asm: Assembly-CSharp}
       data:
-        _behaviourId: SpawnMon
-        _spawnedObjects:
-        - generic: {fileID: 11400000, guid: c817fbe928bd1544dbd9047e43859338, type: 2}
-          num: 1
+        _behaviourId: ActivateOnStart
+        _activatingIds:
+        - CreateObj
+    - rid: 5463754814322638868
+      type: {class: CreateSupportObjsNearPlayerOnActivatePassiveItemBehaviour, ns: , asm: Assembly-CSharp}
+      data:
+        _behaviourId: CreateObj
+        _createdSupportObjs:
+        - {fileID: 11400000, guid: c817fbe928bd1544dbd9047e43859338, type: 2}
+        _createdObjsPattern:
+          rid: 5463754814322638869
+        _distanceToPlayer:
+          min: 0.5
+          max: 0.5
+    - rid: 5463754814322638869
+      type: {class: ICirclePattern, ns: , asm: Assembly-CSharp}
+      data:
+        _radius: 0
+        _startAngle: 0
+        _fitCircle: 0
+        _angleStep: 0

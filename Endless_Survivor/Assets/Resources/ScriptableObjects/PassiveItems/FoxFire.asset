@@ -16,24 +16,43 @@ MonoBehaviour:
   _itemDescript: Makes your attacks apply cold
   _itemSprite: {fileID: 991560028, guid: 1ea0e8f50cd95df4b99fd4e7081642b1, type: 3}
   _itemMaxCopies: -1
+  _unremovableItem: 0
   _itemOverrides: []
   _itemBehaviours:
-  - rid: 3262447238327304200
   - rid: 3262447238327304201
+  - rid: 5463754814322638879
+  - rid: 5463754814322638880
   _itemPools: -1
   references:
     version: 2
     RefIds:
-    - rid: 3262447238327304200
-      type: {class: SpawnSupportObjectsItemBehaviour, ns: , asm: Assembly-CSharp}
-      data:
-        _behaviourId: SpawnFoxfire
-        _spawnedObjects:
-        - generic: {fileID: 11400000, guid: d426e348faf8d0945ba1e789f5d104c0, type: 2}
-          num: 1
     - rid: 3262447238327304201
       type: {class: GiveAttackEffectItemBehaviour, ns: , asm: Assembly-CSharp}
       data:
         _behaviourId: GiveCold
         _givenAttackEffects:
         - {fileID: 11400000, guid: 95b3b00590bc730489f407ce45b21922, type: 2}
+    - rid: 5463754814322638879
+      type: {class: ActivateOnStartItemBehaviour, ns: , asm: Assembly-CSharp}
+      data:
+        _behaviourId: OnStartActivateCreate
+        _activatingIds:
+        - CreateFoxfireCompanion
+    - rid: 5463754814322638880
+      type: {class: CreateSupportObjsNearPlayerOnActivatePassiveItemBehaviour, ns: , asm: Assembly-CSharp}
+      data:
+        _behaviourId: CreateFoxfireCompanion
+        _createdSupportObjs:
+        - {fileID: 11400000, guid: d426e348faf8d0945ba1e789f5d104c0, type: 2}
+        _createdObjsPattern:
+          rid: 5463754814322638881
+        _distanceToPlayer:
+          min: 0.3
+          max: 0.3
+    - rid: 5463754814322638881
+      type: {class: ICirclePattern, ns: , asm: Assembly-CSharp}
+      data:
+        _radius: 0
+        _startAngle: 0
+        _fitCircle: 0
+        _angleStep: 0

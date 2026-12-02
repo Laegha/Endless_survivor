@@ -16,17 +16,36 @@ MonoBehaviour:
   _itemDescript: Attracts both ducks and idols
   _itemSprite: {fileID: 0}
   _itemMaxCopies: -1
+  _unremovableItem: 0
   _itemOverrides: []
   _itemBehaviours:
-  - rid: 909968432372908034
+  - rid: 5463754814322638882
+  - rid: 5463754814322638883
   _itemPools: 0
   references:
     version: 2
     RefIds:
-    - rid: 909968432372908034
-      type: {class: SpawnSupportObjectsItemBehaviour, ns: , asm: Assembly-CSharp}
+    - rid: 5463754814322638882
+      type: {class: ActivateOnStartItemBehaviour, ns: , asm: Assembly-CSharp}
       data:
-        _behaviourId: SpawnBreadDuo
-        _spawnedObjects:
-        - generic: {fileID: 11400000, guid: c9ddc03cf805dda4eb4aa7873854a9c6, type: 2}
-          num: 1
+        _behaviourId: ActivateOnStart
+        _activatingIds:
+        - CreateObj
+    - rid: 5463754814322638883
+      type: {class: CreateSupportObjsNearPlayerOnActivatePassiveItemBehaviour, ns: , asm: Assembly-CSharp}
+      data:
+        _behaviourId: CreateObj
+        _createdSupportObjs:
+        - {fileID: 11400000, guid: c9ddc03cf805dda4eb4aa7873854a9c6, type: 2}
+        _createdObjsPattern:
+          rid: 5463754814322638884
+        _distanceToPlayer:
+          min: 0.6
+          max: 1.5
+    - rid: 5463754814322638884
+      type: {class: ICirclePattern, ns: , asm: Assembly-CSharp}
+      data:
+        _radius: 0
+        _startAngle: 0
+        _fitCircle: 0
+        _angleStep: 0
