@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -63,11 +64,15 @@ public class InvokeEnemiesWithScaledHPAroundEnemyEnemyBehaviour : EnemyBehaviour
             if (tilesInPos[0].IsWall || !tilesInPos[0].IsLoaded)
                 continue;
             var generatingTile = tilesInPos[0];
-            var enemyObj = EnemySpawnManager.esm.SpawnEnemy(generatingTile, generatedEnemy);
-            enemyObj.GetComponent<EnemyControl>().EnemyHP.InitializeHP((int)(enemyObj.GetComponent<EnemyControl>().EnemyHP.MaxHP * _hpMultiplier));
-            if (_invokedEnemiesKeepDrops)
-                continue;
-            enemyObj.GetComponent<EnemyControl>().EnemyHP.DropablePickupChances = new();
+            Action<EnemyControl> initializedHp = (invokedEnemyControl) =>
+            {
+                invokedEnemyControl.EnemyHP.InitializeHP((int)(invokedEnemyControl.EnemyHP.MaxHP * _hpMultiplier));
+                if (_invokedEnemiesKeepDrops)
+                    return;
+                invokedEnemyControl.EnemyHP.DropablePickupChances = new();
+
+            };
+            EnemySpawnManager.esm.SpawnEnemy(generatingTile, generatedEnemy, initializedHp);
         }
         SoundFXManager.sm.PlaySfx(_invokingSFX, EnemyControl.transform.position);
     }

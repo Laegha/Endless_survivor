@@ -73,26 +73,35 @@ public class EnemySpawnManager : MonoBehaviour
         return true;
     }
 
-    public GameObject SpawnEnemy(Tile enemySpawnTile, EnemyData enemyData)
-    {
-        GameObject enemy = Instantiate(GameManager.gm.prefabHolder.Prefabs["Enemy"], enemySpawnTile.transform.position, Quaternion.identity);
-        Vector2[] directions = new Vector2[4] {Vector2.up, Vector2.right, Vector2.down, Vector2.left};
-        foreach (var direction in directions)
-        {
-            float minDist = (enemyData.ColliderSize * direction).magnitude / 2;
-            var hit = Physics2D.Raycast(enemy.transform.position, direction, minDist, LayerMask.NameToLayer("Map"));
-            if(!hit)
-                continue;
-            enemy.transform.position += (Vector3)direction * minDist;
-        }
+    public void SpawnEnemy(Tile enemySpawnTile, EnemyData enemyData, System.Action<EnemyControl> callback = null)
+    {   
+        AnimatedObjConfig enemySpawnAlertConfig = new(GameManager.gm.WorldConfig.EnemySpawnAlertAnim, enemySpawnTile.transform.position, Quaternion.identity, GameManager.gm.WorldConfig.EnemySpawnAlertAnim.AnimDuration, null, false, false);
+        var enemySpawnAlert = AnimatedObjsManager.aom.SpawnAnimatedObj(enemySpawnAlertConfig);
+        if(GameManager.gm.WorldConfig.EnemySpawnAlertMaterial != null) 
+            enemySpawnAlert.Renderer.material = GameManager.gm.WorldConfig.EnemySpawnAlertMaterial;
 
-        enemyData.TransferEnemyData(enemy);
-        EnemyControl enemyControl = enemy.GetComponent<EnemyControl>();
-        _onEnemySpawned?.Invoke(enemyControl);
-        enemyControl.EnemyHP.OnDeath += EnemyKilled;
-        _enemies.Add(enemy);
-        WeaponAim.SharedAttackTargets.Add(new(enemy, _enemyTargetPriority));
-        return enemy;
+        System.Action delayedSpawn = () =>
+        {
+            GameObject enemy = Instantiate(GameManager.gm.prefabHolder.Prefabs["Enemy"], enemySpawnTile.transform.position, Quaternion.identity);
+            Vector2[] directions = new Vector2[4] { Vector2.up, Vector2.right, Vector2.down, Vector2.left };
+            foreach (var direction in directions)
+            {
+                float minDist = (enemyData.ColliderSize * direction).magnitude / 2;
+                var hit = Physics2D.Raycast(enemy.transform.position, direction, minDist, LayerMask.NameToLayer("Map"));
+                if (!hit)
+                    continue;
+                enemy.transform.position += (Vector3)direction * minDist;
+            }
+
+            enemyData.TransferEnemyData(enemy);
+            EnemyControl enemyControl = enemy.GetComponent<EnemyControl>();
+            _onEnemySpawned?.Invoke(enemyControl);
+            enemyControl.EnemyHP.OnDeath += EnemyKilled;
+            _enemies.Add(enemy);
+            WeaponAim.SharedAttackTargets.Add(new(enemy, _enemyTargetPriority));
+            callback?.Invoke(enemyControl);
+        };
+        GameManager.gm.DelayAction(GameManager.gm.WorldConfig.EnemySpawnAlertAnim.AnimDuration, delayedSpawn, () => this == null);
     }
 
     public void EnemyKilled(EnemyControl enemy)

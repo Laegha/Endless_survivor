@@ -65,21 +65,23 @@ public class EnemyInvoker : MonoBehaviour
         EnemyData spawningEnemy = _spawningEnemies[0].enemyInvokationInfo.InvokedEnemy;
         var biomeTiles = MapManager.mm.LoadedTiles.Where(tile => tile.TileBiome == myTile.TileBiome && !tile.IsWall).ToList();
         var spawnTile = biomeTiles[UnityEngine.Random.Range(0, biomeTiles.Count)];
-        var spawnedEnemy = EnemySpawnManager.esm.SpawnEnemy(spawnTile, spawningEnemy);
 
-        var spawnedEnemyControl = spawnedEnemy.GetComponent<EnemyControl>();
-        _spawnedEnemies.Add(spawnedEnemyControl, _spawningEnemies[0].enemyInvokationInfo);
-        var enemyHP = spawnedEnemyControl.EnemyHP;
-        enemyHP.OnDeath += InvokedEnemyKilled;
-        spawnedEnemy.GetComponent<EnemyControl>().EnemyHP.OnDeath += _onEnemyDeath;
+        Action<EnemyControl> configureInvokedEnemy = (spawnedEnemyControl) =>
+        {
+            _spawnedEnemies.Add(spawnedEnemyControl, _spawningEnemies[0].enemyInvokationInfo);
+            var enemyHP = spawnedEnemyControl.EnemyHP;
+            enemyHP.OnDeath += InvokedEnemyKilled;
+            spawnedEnemyControl.EnemyHP.OnDeath += _onEnemyDeath;
 
-        var pointer = GameUIManager.uiManager.PointerManager.AddPointer(spawnedEnemy.transform, _spawningEnemies[0].enemyInvokationInfo.PointerColor, _spawningEnemies[0].enemyInvokationInfo.PointerIcon, false);
-        enemyHP.OnDeath += (placeholder) => GameUIManager.uiManager.PointerManager.RemovePointer(pointer);
+            var pointer = GameUIManager.uiManager.PointerManager.AddPointer(spawnedEnemyControl.transform, _spawningEnemies[0].enemyInvokationInfo.PointerColor, _spawningEnemies[0].enemyInvokationInfo.PointerIcon, false);
+            enemyHP.OnDeath += (placeholder) => GameUIManager.uiManager.PointerManager.RemovePointer(pointer);
 
-        _spawningEnemies.RemoveAt(0);
-        TimescaleManager.tm.RemoveTimescaleChange(_currTimescaleChange);
-        _invokingBar.gameObject.SetActive(false);
-        _fightingInvokedEnemy = true;
+            _spawningEnemies.RemoveAt(0);
+            TimescaleManager.tm.RemoveTimescaleChange(_currTimescaleChange);
+            _invokingBar.gameObject.SetActive(false);
+            _fightingInvokedEnemy = true;
+        };
+        EnemySpawnManager.esm.SpawnEnemy(spawnTile, spawningEnemy, configureInvokedEnemy);
     }
     void InvokedEnemyKilled(EnemyControl killedEnemy)
     {

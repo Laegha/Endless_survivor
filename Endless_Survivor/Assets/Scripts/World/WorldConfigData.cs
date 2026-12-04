@@ -11,6 +11,8 @@ public class WorldConfigData : ScriptableObject
     [SerializeField] RandomBetweenTwoConstants _timeBetweenEnemySpawn;
     [SerializeField] RandomBetweenTwoConstants _enemiesPerSpawn;
     [SerializeField] int _maxConcurrentEnemies;
+    [SerializeField] CustomAnimation _enemySpawnAlertAnimation;
+    [SerializeField] Material _enemySpawnAlertMaterial;
     [SerializeField] int _initialIntensityGoal;
     [SerializeField] int _intensityGoalIncrease;
     [SerializeField] int _enemyHPPercentToIntensityIncrease;
@@ -28,6 +30,8 @@ public class WorldConfigData : ScriptableObject
     public RandomBetweenTwoConstants TimeBetweenEnemySpawn { get { return _timeBetweenEnemySpawn; } }
     public RandomBetweenTwoConstants EnemiesPerSpawn { get { return _enemiesPerSpawn; } }
     public int MaxConcurrentEnemies { get { return _maxConcurrentEnemies; } }
+    public CustomAnimation EnemySpawnAlertAnim { get { return _enemySpawnAlertAnimation; } }
+    public Material EnemySpawnAlertMaterial { get { return _enemySpawnAlertMaterial; } }
     public int InitialInstensityGoal { get { return _initialIntensityGoal; } }
     public int IntensityGoalIncrease { get { return _intensityGoalIncrease; } }
     public int EnemyHPPercentToIntensityIncrease { get { return _enemyHPPercentToIntensityIncrease; } }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -76,12 +77,15 @@ public class ReviveEnemiesInAreaSupportObjBehaviour : UseAreaAroundSupportObjBeh
             Vector2 spawningPos = Utility.IsTileUsable(_spawningTilePos) ? _spawningTilePos : ObjControl.transform.position;
             Tile spawningTile = MapManager.mm.GenerationHandler.TileMatrix[spawningPos][0];
             
-            GameObject enemy = EnemySpawnManager.esm.SpawnEnemy(spawningTile, revivingEnemyData);
-            EnemyControl enemyControl = enemy.GetComponent<EnemyControl>();
-            enemyControl.MaterialManager.SetMaterialOverride(new(10, _revivedMaterial));
+            Action<EnemyControl> initializeHp = (enemyControl) =>
+            {
+                enemyControl.MaterialManager.SetMaterialOverride(new(10, _revivedMaterial));
 
-            enemyControl.EnemyHP.InitializeHP((int)(enemyControl.EnemyHP.MaxHP * _revivedHPPercent / 100));
-            enemyControl.EnemyHP.DropablePickupChances = new();
+                enemyControl.EnemyHP.InitializeHP((int)(enemyControl.EnemyHP.MaxHP * _revivedHPPercent / 100));
+                enemyControl.EnemyHP.DropablePickupChances = new();
+            };
+
+            EnemySpawnManager.esm.SpawnEnemy(spawningTile, revivingEnemyData, initializeHp);
             if (_destroyAfterRevive)
                 DestroyObj();
         } , () => ObjControl == null);

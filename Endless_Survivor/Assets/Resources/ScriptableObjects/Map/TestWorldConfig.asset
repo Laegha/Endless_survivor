@@ -12,15 +12,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7512d0ae4b519642a4599ea55d628b2, type: 3}
   m_Name: TestWorldConfig
   m_EditorClassIdentifier: 
-  _minEnemySpawnDist: 5
+  _minEnemySpawnDist: 3
   _maxEnemySpawnDist: 100
   _timeBetweenEnemySpawn:
-    min: 30
-    max: 30
+    min: 10
+    max: 14
   _enemiesPerSpawn:
-    min: 1
-    max: 1
+    min: 5
+    max: 8
   _maxConcurrentEnemies: 25
+  _enemySpawnAlertAnimation:
+    _animationName: EnemySpawnAlert
+    _frames:
+    - {fileID: -423770460, guid: 05d7bdc4f18add44085bff53e9599fd6, type: 3}
+    - {fileID: -1852681353, guid: 05d7bdc4f18add44085bff53e9599fd6, type: 3}
+    - {fileID: 1928710305, guid: 05d7bdc4f18add44085bff53e9599fd6, type: 3}
+    - {fileID: -495761796, guid: 05d7bdc4f18add44085bff53e9599fd6, type: 3}
+    - {fileID: 1529598768, guid: 05d7bdc4f18add44085bff53e9599fd6, type: 3}
+    - {fileID: 1529598768, guid: 05d7bdc4f18add44085bff53e9599fd6, type: 3}
+    - {fileID: 1529598768, guid: 05d7bdc4f18add44085bff53e9599fd6, type: 3}
+    _framesPerSecond: 12
+    _endAnimationOnEnd: 0
+    _priority: 0
+  _enemySpawnAlertMaterial: {fileID: 2100000, guid: ec4529b64f535e943801cd2aa2b1969d, type: 2}
   _initialIntensityGoal: 100
   _intensityGoalIncrease: 30
   _enemyHPPercentToIntensityIncrease: 50
