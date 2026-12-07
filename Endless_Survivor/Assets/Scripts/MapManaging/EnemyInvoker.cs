@@ -76,11 +76,11 @@ public class EnemyInvoker : MonoBehaviour
             var pointer = GameUIManager.uiManager.PointerManager.AddPointer(spawnedEnemyControl.transform, _spawningEnemies[0].enemyInvokationInfo.PointerColor, _spawningEnemies[0].enemyInvokationInfo.PointerIcon, false);
             enemyHP.OnDeath += (placeholder) => GameUIManager.uiManager.PointerManager.RemovePointer(pointer);
 
-            _spawningEnemies.RemoveAt(0);
-            TimescaleManager.tm.RemoveTimescaleChange(_currTimescaleChange);
-            _invokingBar.gameObject.SetActive(false);
-            _fightingInvokedEnemy = true;
         };
+        _spawningEnemies.RemoveAt(0);
+        TimescaleManager.tm.RemoveTimescaleChange(_currTimescaleChange);
+        _invokingBar.gameObject.SetActive(false);
+        _fightingInvokedEnemy = true;
         EnemySpawnManager.esm.SpawnEnemy(spawnTile, spawningEnemy, configureInvokedEnemy);
     }
     void InvokedEnemyKilled(EnemyControl killedEnemy)
