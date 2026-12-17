@@ -51,7 +51,7 @@ public class MapManager : MonoBehaviour
             await Task.Yield();
         var gameScene = SceneManager.GetSceneByName("Game");
         SceneManager.SetActiveScene(gameScene);
-        var sceneObjs = FindObjectsOfType<GameObject>();
+        var sceneObjs = SceneManager.GetSceneByName("GameLoading").GetRootGameObjects();
         foreach(var obj in sceneObjs)
         {
             if(obj.GetComponent<Canvas>() != null || obj.transform.root != obj.transform) continue;
