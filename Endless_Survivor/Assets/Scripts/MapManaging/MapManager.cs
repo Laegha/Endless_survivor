@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -18,6 +19,8 @@ public class MapManager : MonoBehaviour
     public MapGenerationHandler GenerationHandler {  get { return _generationHandler; } }
     public List<Biome> ActiveBiomes { get { return _activeBiomes; } }
     public List<Tile> LoadedTiles {  get { return _loadedTiles; } }
+    public List<Tile> LoadedFloorTiles { get { return _loadedTiles.Where(tile => !tile.IsWall).ToList(); } }
+    public List<Tile> LoadedAvailableTiles { get { return _loadedTiles.Where(tile => !tile.IsWall && tile.TileSupportObj == null).ToList(); } }
 
     static MapManager instance;
     public static MapManager mm
@@ -41,9 +44,20 @@ public class MapManager : MonoBehaviour
         UpdateBiome();
         GameManager.gm.DelayActionAFrame(() => GameManager.gm.DelayActionAFrame(EndGeneration, null), null);
     }
-    public void EndGeneration()
+    public async void EndGeneration()
     {
-        SceneManager.LoadScene("Game", LoadSceneMode.Additive);
+        var op = SceneManager.LoadSceneAsync("Game", LoadSceneMode.Additive);
+        while (!op.isDone)
+            await Task.Yield();
+        var gameScene = SceneManager.GetSceneByName("Game");
+        SceneManager.SetActiveScene(gameScene);
+        var sceneObjs = FindObjectsOfType<GameObject>();
+        foreach(var obj in sceneObjs)
+        {
+            if(obj.GetComponent<Canvas>() != null || obj.transform.root != obj.transform) continue;
+            SceneManager.MoveGameObjectToScene(obj, gameScene);
+        }
+        GameManager.gm.DelayAction(3, () => SceneManager.UnloadSceneAsync(SceneManager.GetSceneByName("GameLoading")), null);
     }
     public void GenerateBiome()
     {
