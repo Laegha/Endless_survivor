@@ -21,6 +21,7 @@ public class EnemyData : ScriptableObject
 
     readonly static Vector2 _defaultEnemySize = new Vector2(1f, 1f);
 
+    public int InitialHP { get { return _initialHP; } }
     public Vector2 ColliderSize {  get { return _colliderSize; } }
     public List<EnemyBehaviour> EnemyBehaviours { get { return _enemyBehaviours; }set { _enemyBehaviours = value; } }
     public List<RouletteElementChance<PickupData>> DropablePickupChances { get { return _dropablePickupChances; } }

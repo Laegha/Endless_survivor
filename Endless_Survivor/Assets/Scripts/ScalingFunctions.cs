@@ -25,6 +25,17 @@ public static class ScalingFunctions
         return result;
     }
 
+    public static int PointsFromEnemy(EnemyControl enemy)
+    {
+        if (enemy.EnemyData.InitialHP < 100)
+        {
+            return 50;
+        }
+        else
+        {
+            return 125;
+        }
+    }
     public static int PlayerHPIncrease(int level, float increaseScale, int initialHP)
     {
         return (int)(increaseScale * level + initialHP);

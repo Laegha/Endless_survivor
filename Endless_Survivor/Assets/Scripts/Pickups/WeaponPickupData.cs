@@ -2,12 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static CustomFlags;
 
 [CreateAssetMenu(fileName = "New Weapon Pickup", menuName = "ScriptableObjects/Pickups/Weapon", order = 2)]
 public class WeaponPickupData : PickupData
 {
     static readonly string _weaponVariableKey = "pickupWeapon";
-    [SerializeField] CustomFlags.IWeaponPool _droppedWeaponPool;
+    [SerializeField] IWeaponPool _droppedWeaponPool;
+    public IWeaponPool DroppedWeaponPool { get { return _droppedWeaponPool; } }
     public override void TransferData(PickupControl pickupControl)
     {
         base.TransferData(pickupControl);

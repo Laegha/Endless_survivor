@@ -18,6 +18,12 @@ public class WorldConfigData : ScriptableObject
     [SerializeField] int _enemyHPPercentToIntensityIncrease;
     [SerializeField] int _intensityLevelsForNewBiome;
     [SerializeField] UIMessageInfo _intensityIncreaseMessageInfo;
+    [SerializeField] [Range(0, 100)] float _chanceToMoveChestsEachIntensityLevel;
+    [SerializeField] GameObject _weaponPointChest;
+    [SerializeField] GameObject _itemPointChest;
+    [SerializeField] int _shownRewardsOnChestOpen;
+    [SerializeField] float _timeBetweenShownRewardsOnChestOpen;
+    [SerializeField] float _onChestOpenRewardsSpinDuration;
     [InspectorLabel("Exit run info")]
     [SerializeField] RunExit _runExitPrefab;
     [SerializeField] UIMessageInfo _onExitCreatedMessageInfo;
@@ -37,6 +43,12 @@ public class WorldConfigData : ScriptableObject
     public int EnemyHPPercentToIntensityIncrease { get { return _enemyHPPercentToIntensityIncrease; } }
     public int IntensityLevelsForNewBiome { get { return _intensityLevelsForNewBiome; } }
     public UIMessageInfo IntensityIncreaseMessageInfo {  get { return _intensityIncreaseMessageInfo; } }
+    public float ChanceToMoveChestsEachIntensityLevel { get { return _chanceToMoveChestsEachIntensityLevel; } }
+    public GameObject WeaponPointChest { get { return _weaponPointChest; } }
+    public GameObject ItemPointChest { get { return _itemPointChest; } }
+    public int ShownRewardsOnChestOpen { get { return _shownRewardsOnChestOpen; } }
+    public float TimeBetweenShownRewardsOnChestOpen { get { return _timeBetweenShownRewardsOnChestOpen; } }
+    public float OnChestOpenRewardsSpinDuration { get { return _onChestOpenRewardsSpinDuration; } }
     public RunExit RunExitPrefab { get { return _runExitPrefab; } }
     public UIMessageInfo OnExitCreatedMessageInfo { get { return _onExitCreatedMessageInfo; } }
     public Color ExitPointerColor { get { return _exitPointerColor; } } 
