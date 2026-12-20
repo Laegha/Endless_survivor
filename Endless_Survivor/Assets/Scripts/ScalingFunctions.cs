@@ -36,6 +36,10 @@ public static class ScalingFunctions
             return 125;
         }
     }
+    public static float ChestLockChanceByTimesOpened(int timesOpened)
+    {
+        return 50;//chance this to an exponential formula
+    }
     public static int PlayerHPIncrease(int level, float increaseScale, int initialHP)
     {
         return (int)(increaseScale * level + initialHP);

@@ -22,6 +22,5 @@ public class PointsManager : MonoBehaviour
     void AddPoints(EnemyControl killedEnemy)
     {
         _gatheredPoints += ScalingFunctions.PointsFromEnemy(killedEnemy);
-        Debug.Log("PPOINTS " + _gatheredPoints);
     }
 }

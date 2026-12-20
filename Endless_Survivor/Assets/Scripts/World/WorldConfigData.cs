@@ -24,6 +24,7 @@ public class WorldConfigData : ScriptableObject
     [SerializeField] int _shownRewardsOnChestOpen;
     [SerializeField] float _timeBetweenShownRewardsOnChestOpen;
     [SerializeField] float _onChestOpenRewardsSpinDuration;
+    [SerializeField] int _lockedChestLevelDuration;
     [InspectorLabel("Exit run info")]
     [SerializeField] RunExit _runExitPrefab;
     [SerializeField] UIMessageInfo _onExitCreatedMessageInfo;
@@ -49,6 +50,7 @@ public class WorldConfigData : ScriptableObject
     public int ShownRewardsOnChestOpen { get { return _shownRewardsOnChestOpen; } }
     public float TimeBetweenShownRewardsOnChestOpen { get { return _timeBetweenShownRewardsOnChestOpen; } }
     public float OnChestOpenRewardsSpinDuration { get { return _onChestOpenRewardsSpinDuration; } }
+    public int LockedChestLevelDuration { get { return _lockedChestLevelDuration; } }
     public RunExit RunExitPrefab { get { return _runExitPrefab; } }
     public UIMessageInfo OnExitCreatedMessageInfo { get { return _onExitCreatedMessageInfo; } }
     public Color ExitPointerColor { get { return _exitPointerColor; } } 

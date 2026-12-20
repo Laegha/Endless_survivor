@@ -15,6 +15,12 @@ public class PointChest : MonoBehaviour
     [SerializeField] CustomAnimation _chestClosedAnim;
     [SerializeField] CustomAnimation _chestOpeningAnim;
     [SerializeField] CustomAnimation _chestOpenAnim;
+    [SerializeField] CustomAnimation _chestLockingAnim;
+    [SerializeField] CustomAnimation _chestLockedAnim;
+    [SerializeField] CustomAnimation _chestUnLockingAnim;
+    [SerializeField] Sprite _lockedChestPreview;
+    int _timesOpenedInThisLevel = 0;
+    int _levelsLocked;
     List<Sprite> _rewardSpinningSprites;
     float _currShowRewardTimer;
     float _spinTimer;
@@ -28,11 +34,19 @@ public class PointChest : MonoBehaviour
     {
         _chestClosedAnim = new(_chestAnimator, _chestClosedAnim);
         _chestOpeningAnim = new(_chestAnimator, _chestOpeningAnim);
-        _chestOpeningAnim.Events.Add(new(null, _chestOpeningAnim.Frames.Length - 1, StartRewardSpinning));
         _chestOpenAnim = new(_chestAnimator, _chestOpenAnim);
-        _chestAnimator.AddAnimations(new() { _chestClosedAnim, _chestOpeningAnim, _chestOpenAnim });
+        _chestLockingAnim = new(_chestAnimator, _chestLockingAnim);
+        _chestLockedAnim = new(_chestAnimator, _chestLockedAnim);
+        _chestUnLockingAnim = new(_chestAnimator, _chestUnLockingAnim);
+
+        _chestOpeningAnim.Events.Add(new(null, _chestOpeningAnim.Frames.Length - 1, StartRewardSpinning));
+        _chestLockingAnim.Events.Add(new(null, _chestLockingAnim.Frames.Length - 1, LockChest));
+        _chestUnLockingAnim.Events.Add(new(null, _chestUnLockingAnim.Frames.Length - 1, () => _chestAnimator.ChangeAnim(_chestClosedAnim.AnimationName)));
+        
+        _chestAnimator.AddAnimations(new() { _chestClosedAnim, _chestOpeningAnim, _chestOpenAnim, _chestLockingAnim, _chestLockedAnim, _chestUnLockingAnim });
         _chestAnimator.ChangeAnim(_chestClosedAnim.AnimationName);
         DisplayChestPrice();
+        IntensityManager.im.OnLevelIncrease += ResetTimesOpened;
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -55,7 +69,12 @@ public class PointChest : MonoBehaviour
         if (_spinTimer <= 0)
         {
             _rewardPreview.sprite = null;
-            SpawnReward();
+            float chestLockChance = ScalingFunctions.ChestLockChanceByTimesOpened(_timesOpenedInThisLevel);
+            float rand = UnityEngine.Random.Range(0, 100);
+            if (rand < chestLockChance)
+                StartLockingChest();
+            else
+                SpawnReward();
         }
     }
     void OpenChest()
@@ -73,15 +92,47 @@ public class PointChest : MonoBehaviour
     {
         return default;
     }
-    public virtual void SpawnReward()
+    void SpawnReward()
     {
+        _timesOpenedInThisLevel++;
         var dropedPickup = Utility.GetRouletteElement(_pickupChances.DropablePickupChances);
         var pickup = Utility.GeneratePickup(dropedPickup, _rewardPosition);
         pickup.Pickup.OnPickup += RewardTaken;
     }
+    void StartLockingChest()
+    {
+        _timesOpenedInThisLevel = 0;
+        _rewardPreview.sprite = _lockedChestPreview;
+        IntensityManager.im.OnLevelIncrease += ProgressChestUnlock;
+        _chestAnimator.ChangeAnim(_chestLockingAnim.AnimationName);
+    }
+    void LockChest()
+    {
+        _chestAnimator.ChangeAnim(_chestLockedAnim.AnimationName);
+        _rewardPreview.sprite = null;
+    }
+    void ProgressChestUnlock()
+    {
+        _levelsLocked++;
+        if (_levelsLocked < GameManager.gm.WorldConfig.LockedChestLevelDuration)
+            return;
+        IntensityManager.im.OnLevelIncrease -= ProgressChestUnlock;
+        UnlockChest();
+        _levelsLocked = 0;
+    }
+    void UnlockChest()
+    {
+        _chestAnimator.ChangeAnim(_chestUnLockingAnim.AnimationName);
+    }
+    void ResetTimesOpened() => _timesOpenedInThisLevel = 0;
     public void RewardTaken(Pickup _)
     {
         _chestAnimator.ChangeAnim(_chestClosedAnim.AnimationName);
     }
     void DisplayChestPrice() => _priceText.text = _priceStr;
+    private void OnDestroy()
+    {
+        IntensityManager.im.OnLevelIncrease -= ResetTimesOpened;
+        IntensityManager.im.OnLevelIncrease -= ProgressChestUnlock;
+    }
 }
