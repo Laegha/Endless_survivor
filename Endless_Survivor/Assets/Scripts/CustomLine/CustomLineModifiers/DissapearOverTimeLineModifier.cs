@@ -19,6 +19,8 @@ public class DissapearOverTimeLineModifier : CustomLineModifierBase
     int _currDissapearingTile = 0;
     float _currTileDissapearThreshold = 0;
     public Func<float> LineDissapearSpeed { set { _lineUnitsDissapearSpeed = value; } }
+    public int CurrDissapearingTile { get { return _currDissapearingTile; } }
+
     public override void CopyValues(CustomLineModifierBase original, CustomLineInfo lineXInfo)
     {
         base.CopyValues(original, lineXInfo);

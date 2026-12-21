@@ -6,13 +6,10 @@ using UnityEngine;
 [Serializable]
 public class LineAttackGfxInterface : AttackGfxInterface
 {
-    public Material rayMaterial;
-    public float rayWidth;
-
-    public void ApplyGfx(LineRenderer lineRenderer)
+    [SerializeField] CustomLineConfig rayConfig;
+    [SerializeField] RandomBetweenTwoConstants _lineDissapearSpeed;
+    public void ApplyGfx(Vector2 lineStartPoint, Vector2 lineDir, float lineDist)
     {
-        lineRenderer.material = rayMaterial;
-        lineRenderer.startWidth = rayWidth;
-        lineRenderer.endWidth = rayWidth;
+
     }
 }
