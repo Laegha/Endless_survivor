@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e22f9de17315b3d46aeb21330ba4e4c8, type: 3}
+  m_Name: IvorysPeriastron
+  m_EditorClassIdentifier: 
+  _weaponDisplaySprite: {fileID: 21300000, guid: f371845b41b10b44ebeba30ba391fb6f, type: 3}
+  _weaponName: Ivory's Periastron
+  _weaponStats:
+    _range: 8
+    _attackSpeed: 0.8
+    _damage: 25
+    _knockback: 5
+  _rangeIncrease: 0.5
+  _attackSpeedIncrease: 0.05
+  _damageIncrease: 1.65
+  _weaponTags: 
+  _weaponPools: 0
+  _defaultAttack:
+    rid: 5463755225053790208
+  _weaponAttacks: []
+  _attackConditions: []
+  _spriteRenderOrderOffset: -5
+  _idleAnimation:
+    _animationName: Idle
+    _frames:
+    - {fileID: 21300000, guid: f487129838b9b7849924040ca68c8084, type: 3}
+    _framesPerSecond: 1
+    _endAnimationOnEnd: 0
+    _priority: 0
+  _randomIdleAnimations: []
+  _randomIdleAnimChance: 0
+  _randomIdleAnimTime: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 5463755225053790208
+      type: {class: RayWeaponAttackController, ns: , asm: Assembly-CSharp}
+      data:
+        _attackId: Attack
+        _attackAnimation:
+          _animationName: Attack
+          _frames:
+          - {fileID: -872293144, guid: 0b52a98346eb5cc4b80922217aca7cf0, type: 3}
+          - {fileID: 1676012630, guid: 0b52a98346eb5cc4b80922217aca7cf0, type: 3}
+          - {fileID: -31938151, guid: 0b52a98346eb5cc4b80922217aca7cf0, type: 3}
+          - {fileID: -757565056, guid: 0b52a98346eb5cc4b80922217aca7cf0, type: 3}
+          - {fileID: -1719545585, guid: 0b52a98346eb5cc4b80922217aca7cf0, type: 3}
+          - {fileID: 819182330, guid: 0b52a98346eb5cc4b80922217aca7cf0, type: 3}
+          - {fileID: -30894393, guid: 0b52a98346eb5cc4b80922217aca7cf0, type: 3}
+          - {fileID: -1518685848, guid: 0b52a98346eb5cc4b80922217aca7cf0, type: 3}
+          - {fileID: -1084355524, guid: 0b52a98346eb5cc4b80922217aca7cf0, type: 3}
+          - {fileID: -643169867, guid: 0b52a98346eb5cc4b80922217aca7cf0, type: 3}
+          - {fileID: -129106831, guid: 0b52a98346eb5cc4b80922217aca7cf0, type: 3}
+          - {fileID: 534759741, guid: 0b52a98346eb5cc4b80922217aca7cf0, type: 3}
+          - {fileID: 61892944, guid: 0b52a98346eb5cc4b80922217aca7cf0, type: 3}
+          - {fileID: 965288676, guid: 0b52a98346eb5cc4b80922217aca7cf0, type: 3}
+          - {fileID: -1634442839, guid: 0b52a98346eb5cc4b80922217aca7cf0, type: 3}
+          - {fileID: 2124692414, guid: 0b52a98346eb5cc4b80922217aca7cf0, type: 3}
+          - {fileID: 1704034752, guid: 0b52a98346eb5cc4b80922217aca7cf0, type: 3}
+          _framesPerSecond: 12
+          _endAnimationOnEnd: 0
+          _priority: 0
+        _attackFrame: 10
+        _attackSFX:
+          _possibleSounds: []
+          _volume: 1
+          _minPitchVariation: 0
+          _maxPitchVariation: 0
+        _weaponAttackEffects:
+          availableEffects: []
+        _damageMultiplier: 1
+        _knockbackMultiplier: 1
+        _damageType: 0
+        _firePointPosition: {x: 17, y: 0}
+        _rayData:
+          _rayLineConfig:
+            _lineData: {fileID: 11400000, guid: dd832961fe7a6c74db1fc0b028cac6c1, type: 2}
+            _lineCurve:
+              serializedVersion: 2
+              m_Curve:
+              - serializedVersion: 3
+                time: 0
+                value: 1
+                inSlope: 0
+                outSlope: 0
+                tangentMode: 34
+                weightedMode: 0
+                inWeight: 0
+                outWeight: 0
+              - serializedVersion: 3
+                time: 1
+                value: 1
+                inSlope: 0
+                outSlope: 0
+                tangentMode: 34
+                weightedMode: 0
+                inWeight: 0
+                outWeight: 0
+              m_PreInfinity: 2
+              m_PostInfinity: 2
+              m_RotationOrder: 4
+            _curveMultiplier: 0
+            _distBetweenVertices: 0.05
+          _lineDissapearSpeed:
+            min: 9
+            max: 9

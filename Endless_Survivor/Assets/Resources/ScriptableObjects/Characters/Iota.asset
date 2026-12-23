@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e88d973c1f4ed6142a5103cf2a35ab3c, type: 3}
+  m_Name: Iota
+  m_EditorClassIdentifier: 
+  _menuImage: {fileID: 21300000, guid: d59db128e70f2e645bdedadf6209b9f1, type: 3}
+  _characterName: Iota
+  _initialWeaponHolders:
+  - _possibleHandSprites:
+    - {fileID: 1364810873, guid: d8f1bb99898281e4ebcc747a6a81051a, type: 3}
+    - {fileID: -1908341236, guid: d8f1bb99898281e4ebcc747a6a81051a, type: 3}
+    _permanent: 0
+    _useFixedPosition: 0
+    _fixedPosition: {x: 0, y: 0}
+  - _possibleHandSprites:
+    - {fileID: 1364810873, guid: d8f1bb99898281e4ebcc747a6a81051a, type: 3}
+    - {fileID: -1908341236, guid: d8f1bb99898281e4ebcc747a6a81051a, type: 3}
+    _permanent: 0
+    _useFixedPosition: 0
+    _fixedPosition: {x: 0, y: 0}
+  _defaultWeaponHolders:
+  - _possibleHandSprites:
+    - {fileID: 1364810873, guid: d8f1bb99898281e4ebcc747a6a81051a, type: 3}
+    - {fileID: -1908341236, guid: d8f1bb99898281e4ebcc747a6a81051a, type: 3}
+    _permanent: 0
+    _useFixedPosition: 0
+    _fixedPosition: {x: 0, y: 0}
+  _initialWeapons:
+  - {fileID: 11400000, guid: 0cdbac5c9999bdb46bbb317013ada4c0, type: 2}
+  _initialPassives: []
+  _playerStats:
+    _initialHP: 15
+    _hpIncrement: 2
+    _hpRegeneration: 0.5
+    _defense: 1
+    _minSpeed: 4
+    _maxSpeed: 5
+    _acceleration: 1
+  _colliderSize: {x: 0.5, y: 0.5}
+  _colliderOffset: {x: 0, y: -0.41}
+  _colliderDirection: 0
+  _idle:
+    _animationName: Idle
+    _frames:
+    - {fileID: 1456609688, guid: de7aee44dcec99c41aa0c7a652aa84dc, type: 3}
+    - {fileID: 356998779, guid: de7aee44dcec99c41aa0c7a652aa84dc, type: 3}
+    - {fileID: -1642633815, guid: de7aee44dcec99c41aa0c7a652aa84dc, type: 3}
+    - {fileID: -1080763296, guid: de7aee44dcec99c41aa0c7a652aa84dc, type: 3}
+    _framesPerSecond: 4
+    _endAnimationOnEnd: 0
+    _priority: 0
+  _frontMoving:
+    _animationName: FrontMove
+    _frames:
+    - {fileID: -1951339774, guid: d1691afa365a3d847a6cedebdad3aa28, type: 3}
+    - {fileID: 283342089, guid: d1691afa365a3d847a6cedebdad3aa28, type: 3}
+    - {fileID: -1795928876, guid: d1691afa365a3d847a6cedebdad3aa28, type: 3}
+    - {fileID: 311471356, guid: d1691afa365a3d847a6cedebdad3aa28, type: 3}
+    - {fileID: 1451097935, guid: d1691afa365a3d847a6cedebdad3aa28, type: 3}
+    - {fileID: -1894577593, guid: d1691afa365a3d847a6cedebdad3aa28, type: 3}
+    - {fileID: -10609418, guid: d1691afa365a3d847a6cedebdad3aa28, type: 3}
+    - {fileID: 699002945, guid: d1691afa365a3d847a6cedebdad3aa28, type: 3}
+    _framesPerSecond: 9
+    _endAnimationOnEnd: 0
+    _priority: 0
+  _rightMoving:
+    _animationName: RightMove
+    _frames:
+    - {fileID: 530388386, guid: bfb71f72d734a0b4db3f8a52e0052abd, type: 3}
+    - {fileID: 231875423, guid: bfb71f72d734a0b4db3f8a52e0052abd, type: 3}
+    - {fileID: -231428263, guid: bfb71f72d734a0b4db3f8a52e0052abd, type: 3}
+    - {fileID: 589180191, guid: bfb71f72d734a0b4db3f8a52e0052abd, type: 3}
+    - {fileID: -1153399085, guid: bfb71f72d734a0b4db3f8a52e0052abd, type: 3}
+    - {fileID: 161391510, guid: bfb71f72d734a0b4db3f8a52e0052abd, type: 3}
+    - {fileID: 839647136, guid: bfb71f72d734a0b4db3f8a52e0052abd, type: 3}
+    _framesPerSecond: 9
+    _endAnimationOnEnd: 0
+    _priority: 0
+  _backMoving:
+    _animationName: BackMove
+    _frames:
+    - {fileID: -1830788140, guid: 9d06441d476f95943a5d1f9131eda880, type: 3}
+    - {fileID: -1635984037, guid: 9d06441d476f95943a5d1f9131eda880, type: 3}
+    - {fileID: -291807296, guid: 9d06441d476f95943a5d1f9131eda880, type: 3}
+    - {fileID: -1392049496, guid: 9d06441d476f95943a5d1f9131eda880, type: 3}
+    - {fileID: 1113303112, guid: 9d06441d476f95943a5d1f9131eda880, type: 3}
+    - {fileID: 1791101596, guid: 9d06441d476f95943a5d1f9131eda880, type: 3}
+    - {fileID: 567429817, guid: 9d06441d476f95943a5d1f9131eda880, type: 3}
+    - {fileID: 208919631, guid: 9d06441d476f95943a5d1f9131eda880, type: 3}
+    _framesPerSecond: 9
+    _endAnimationOnEnd: 0
+    _priority: 0
+  _leftMoving:
+    _animationName: LeftMove
+    _frames:
+    - {fileID: 1517223996, guid: 1a00a514deb5c724c90f08438325adc5, type: 3}
+    - {fileID: 1004547324, guid: 1a00a514deb5c724c90f08438325adc5, type: 3}
+    - {fileID: -1854489697, guid: 1a00a514deb5c724c90f08438325adc5, type: 3}
+    - {fileID: 1452445071, guid: 1a00a514deb5c724c90f08438325adc5, type: 3}
+    - {fileID: -1551759219, guid: 1a00a514deb5c724c90f08438325adc5, type: 3}
+    - {fileID: 2043455311, guid: 1a00a514deb5c724c90f08438325adc5, type: 3}
+    - {fileID: -1026594181, guid: 1a00a514deb5c724c90f08438325adc5, type: 3}
+    _framesPerSecond: 9
+    _endAnimationOnEnd: 0
+    _priority: 0
+  _movingIndicatorPosition: {x: 0, y: -0.55}
+  _costumeSettings: {fileID: 11400000, guid: fdd0a8b5018f2ea4a925cd0160d2b829, type: 2}
+  _onHitSound:
+    _possibleSounds:
+    - {fileID: 8300000, guid: 14cb6c95c71f85b40b5f858b21dc9aed, type: 3}
+    - {fileID: 8300000, guid: 72b15886485a820429260ab9f674fd8c, type: 3}
+    - {fileID: 8300000, guid: 52df01c46ef81bb489e977c8a626604f, type: 3}
+    _volume: 1
+    _minPitchVariation: 0.1
+    _maxPitchVariation: 0.2
+  _onDeathSound:
+    _possibleSounds:
+    - {fileID: 8300000, guid: 46606efadebd28c4e89693e95fc22764, type: 3}
+    _volume: 1
+    _minPitchVariation: 0.1
+    _maxPitchVariation: 0.1
+  _deathAnim:
+    _animationName: 
+    _frames: []
+    _framesPerSecond: 0
+    _endAnimationOnEnd: 0
+    _priority: 0
+  _exitRunAnim:
+    _animationName: 
+    _frames: []
+    _framesPerSecond: 0
+    _endAnimationOnEnd: 0
+    _priority: 0
+  _deathParticles: {fileID: 2393940968961475062, guid: 7a2b04604eaee984f923f5a9a0e7ef37, type: 3}
+  _exitRunParticles: {fileID: 8148643168460566524, guid: 08d695c870fb1d34ea1e131452500cd8, type: 3}

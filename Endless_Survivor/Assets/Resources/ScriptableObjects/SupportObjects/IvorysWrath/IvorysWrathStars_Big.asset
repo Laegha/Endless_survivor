@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ec88ebba56bfb144b725dd9997c7331, type: 3}
+  m_Name: IvorysWrathStars_Big
+  m_EditorClassIdentifier: 
+  _supportObjBehaviours:
+  - rid: 5463755234323988480
+  _idleAnimation:
+    _animationName: 
+    _frames: []
+    _framesPerSecond: 0
+    _endAnimationOnEnd: 0
+    _priority: 0
+  _renderingOffset: 0
+  _supportObjColliders: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5463755234323988480
+      type: {class: ShootInFixedPatternSupportObjBehaviour, ns: , asm: Assembly-CSharp}
+      data:
+        _attackStats:
+          _range: 7
+          _attackSpeed: 0.6
+          _damage: 20
+          _knockback: 0
+        _statsScaling:
+          _range: 0
+          _attackSpeed: 0
+          _damage: 1.5
+          _knockback: 0
+        _shootAnim:
+          _animationName: 
+          _frames: []
+          _framesPerSecond: 0
+          _endAnimationOnEnd: 0
+          _priority: 0
+        _shootPattern:
+          rid: 5463755234323988482
+        _proyectileCount:
+          min: 2
+          max: 3
+        _proyectileData:
+          _proyectileSpeed: 6
+          _proyectileSpread: 0
+          _proyectileAnim:
+            _animationName: 
+            _frames: []
+            _framesPerSecond: 0
+            _endAnimationOnEnd: 0
+            _priority: 0
+          _colliderSize: {x: 0.5, y: 0.5}
+          _colliderDirection: 0
+          _proyectileMaterial: {fileID: 0}
+          _particlesPrefab: {fileID: 0}
+          _shootSFX:
+            _possibleSounds: []
+            _volume: 1
+            _minPitchVariation: 0
+            _maxPitchVariation: 0
+    - rid: 5463755234323988482
+      type: {class: IRandomInCirclePattern, ns: , asm: Assembly-CSharp}
+      data:
+        _circleRadiusMin: 0.5
+        _circleRadiusMax: 0.7
+        _minDistBetweenElements: 0
