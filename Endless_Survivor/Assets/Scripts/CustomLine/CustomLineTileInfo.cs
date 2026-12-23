@@ -7,6 +7,7 @@ using UnityEngine;
 public class CustomLineTileInfo
 {
     public Sprite tileSprite;
+    public Color tileColor = Color.white;
     [Header("The size of the tile's transform")]
     [SerializeField] Vector2 tileSize = Vector2.one;
     [Header("Defines the orientation of the tiles based on the provided size")]

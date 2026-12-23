@@ -125,6 +125,7 @@ public class CustomLineInfo
             var tileRenderer = tileObj.AddComponent<SpriteRenderer>();
             //var tileRenderer = tileObj.GetComponent<SpriteRenderer>();
             tileRenderer.sprite = tileInfo.tileSprite;
+            tileRenderer.color = tileInfo.tileColor;
             if(_lineData.LineMaterial != null)
                 tileRenderer.material = new(_lineData.LineMaterial);
             var tileSpriteSorter = tileObj.AddComponent<RendererSortingByY>();
