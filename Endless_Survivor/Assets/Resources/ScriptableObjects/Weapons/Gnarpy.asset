@@ -70,8 +70,34 @@ MonoBehaviour:
         _damageType: 128
         _firePointPosition: {x: 0.5, y: 2.5}
         _rayData:
-          _rayMaterial: {fileID: 2100000, guid: 69cf486b930cb574cafd06a91b2c6612, type: 2}
-          _rayStartWidth: 0.125
-          _rayEndWidth: 0.25
-          _rayExitSpeed: 12
-          _rayStartSprite: {fileID: 21300000, guid: f63bdaec3b9dc844ab68d94efe9a7e3b, type: 3}
+          _rayLineConfig:
+            _lineData: {fileID: 11400000, guid: 5deb3949dff01e94caf987c1c758667a, type: 2}
+            _lineCurve:
+              serializedVersion: 2
+              m_Curve:
+              - serializedVersion: 3
+                time: 0
+                value: 1
+                inSlope: 0
+                outSlope: 0
+                tangentMode: 34
+                weightedMode: 0
+                inWeight: 0
+                outWeight: 0
+              - serializedVersion: 3
+                time: 1
+                value: 1
+                inSlope: 0
+                outSlope: 0
+                tangentMode: 34
+                weightedMode: 0
+                inWeight: 0
+                outWeight: 0
+              m_PreInfinity: 2
+              m_PostInfinity: 2
+              m_RotationOrder: 4
+            _curveMultiplier: 0
+            _distBetweenVertices: 0.05
+          _lineDissapearSpeed:
+            min: 12
+            max: 12
