@@ -52,10 +52,11 @@ MonoBehaviour:
     _anUpdateMode: 0
   _chanceToMoveChestsEachIntensityLevel: 0
   _weaponPointChest: {fileID: 2768693199121223330, guid: 4e7ca1b9074442b44945e64f7cd019a3, type: 3}
-  _itemPointChest: {fileID: 2768693199121223330, guid: 4e7ca1b9074442b44945e64f7cd019a3, type: 3}
+  _itemPointChest: {fileID: 2768693199121223330, guid: 4182ff532a88f814bba1646b3e19dc08, type: 3}
   _shownRewardsOnChestOpen: 10
   _timeBetweenShownRewardsOnChestOpen: 0.25
   _onChestOpenRewardsSpinDuration: 5
+  _lockedChestLevelDuration: 1
   _runExitPrefab: {fileID: 7753741616326789000, guid: f7f2c3310cda60b43a8d18c5016f4b45, type: 3}
   _onExitCreatedMessageInfo:
     _message: The exit from the chaos realm is open

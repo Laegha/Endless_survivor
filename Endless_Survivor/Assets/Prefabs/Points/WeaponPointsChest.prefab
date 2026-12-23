@@ -74,7 +74,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 1776210549, guid: eddd4dfedf7ca95429a325d6098f10c3, type: 3}
+  m_Sprite: {fileID: 1609640892, guid: e10fc71226672ab4983c12ecc81d40a3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -150,33 +150,66 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _pickupChances:
     rid: 5463755135669501952
-  _chestPrice: 10
+  _chestPrice: 1000
   _priceText: {fileID: 7082400420470444499}
   _rewardPreview: {fileID: 6065410451256528558}
   _chestAnimator: {fileID: 1014644825214979126}
   _chestClosedAnim:
     _animationName: Closed
     _frames:
-    - {fileID: 1776210549, guid: eddd4dfedf7ca95429a325d6098f10c3, type: 3}
+    - {fileID: 1609640892, guid: e10fc71226672ab4983c12ecc81d40a3, type: 3}
     _framesPerSecond: 1
     _endAnimationOnEnd: 0
     _priority: 0
   _chestOpeningAnim:
     _animationName: Opening
     _frames:
-    - {fileID: 1776210549, guid: eddd4dfedf7ca95429a325d6098f10c3, type: 3}
-    - {fileID: -737427913, guid: eddd4dfedf7ca95429a325d6098f10c3, type: 3}
-    - {fileID: -1622249952, guid: eddd4dfedf7ca95429a325d6098f10c3, type: 3}
-    _framesPerSecond: 3
+    - {fileID: 1609640892, guid: e10fc71226672ab4983c12ecc81d40a3, type: 3}
+    - {fileID: 76913304, guid: e10fc71226672ab4983c12ecc81d40a3, type: 3}
+    - {fileID: 1728535811, guid: e10fc71226672ab4983c12ecc81d40a3, type: 3}
+    - {fileID: -1033938437, guid: e10fc71226672ab4983c12ecc81d40a3, type: 3}
+    _framesPerSecond: 4
     _endAnimationOnEnd: 0
     _priority: 0
   _chestOpenAnim:
     _animationName: Open
     _frames:
-    - {fileID: -1622249952, guid: eddd4dfedf7ca95429a325d6098f10c3, type: 3}
+    - {fileID: -1033938437, guid: e10fc71226672ab4983c12ecc81d40a3, type: 3}
     _framesPerSecond: 0
     _endAnimationOnEnd: 0
     _priority: 0
+  _chestLockingAnim:
+    _animationName: Locking
+    _frames:
+    - {fileID: -353691872, guid: 2d6b4cc8baf1bf9499ee5f8948b64603, type: 3}
+    - {fileID: -261639158, guid: 2d6b4cc8baf1bf9499ee5f8948b64603, type: 3}
+    - {fileID: 255968312, guid: 2d6b4cc8baf1bf9499ee5f8948b64603, type: 3}
+    - {fileID: 900166279, guid: 2d6b4cc8baf1bf9499ee5f8948b64603, type: 3}
+    - {fileID: 238842791, guid: 2d6b4cc8baf1bf9499ee5f8948b64603, type: 3}
+    - {fileID: -1580846945, guid: 2d6b4cc8baf1bf9499ee5f8948b64603, type: 3}
+    _framesPerSecond: 7
+    _endAnimationOnEnd: 0
+    _priority: 0
+  _chestLockedAnim:
+    _animationName: Locked
+    _frames:
+    - {fileID: -1580846945, guid: 2d6b4cc8baf1bf9499ee5f8948b64603, type: 3}
+    _framesPerSecond: 1
+    _endAnimationOnEnd: 0
+    _priority: 0
+  _chestUnLockingAnim:
+    _animationName: Unlocking
+    _frames:
+    - {fileID: -1580846945, guid: 2d6b4cc8baf1bf9499ee5f8948b64603, type: 3}
+    - {fileID: 238842791, guid: 2d6b4cc8baf1bf9499ee5f8948b64603, type: 3}
+    - {fileID: 900166279, guid: 2d6b4cc8baf1bf9499ee5f8948b64603, type: 3}
+    - {fileID: 255968312, guid: 2d6b4cc8baf1bf9499ee5f8948b64603, type: 3}
+    - {fileID: -261639158, guid: 2d6b4cc8baf1bf9499ee5f8948b64603, type: 3}
+    - {fileID: -353691872, guid: 2d6b4cc8baf1bf9499ee5f8948b64603, type: 3}
+    _framesPerSecond: 7
+    _endAnimationOnEnd: 0
+    _priority: 0
+  _lockedChestPreview: {fileID: 21300000, guid: 8a43fe8de5dda7143a51330c247d7f70, type: 3}
   _shownWeaponSpritesPool: 1
   references:
     version: 2
@@ -219,9 +252,9 @@ CapsuleCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.08, y: 0.09}
-  m_Size: {x: 1.25, y: 0.63}
-  m_Direction: 0
+  m_Offset: {x: 0, y: 0.1}
+  m_Size: {x: 1.8, y: 0.6}
+  m_Direction: 1
 --- !u!114 &5551536645013213814
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -249,7 +282,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6864827051853905234}
   - component: {fileID: 6065410451256528558}
-  - component: {fileID: 2104715475527944587}
   m_Layer: 0
   m_Name: RewardPreview
   m_TagString: Untagged
@@ -266,7 +298,7 @@ Transform:
   m_GameObject: {fileID: 3944483260795044964}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.147, y: 1.078, z: 0}
+  m_LocalPosition: {x: 0, y: 1.92, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -318,25 +350,12 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.96875, y: 0.40625}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &2104715475527944587
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3944483260795044964}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4b5ede9a5e70e684caebdf174d71fe3a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _spriteRenderer: {fileID: 6065410451256528558}
 --- !u!1 &4456585137049264209
 GameObject:
   m_ObjectHideFlags: 0
@@ -363,7 +382,7 @@ Transform:
   m_GameObject: {fileID: 4456585137049264209}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.346, y: 0, z: 0}
+  m_LocalPosition: {x: 1.7342, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -456,7 +475,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1.3778, y: 0.5156}
+  m_AnchoredPosition: {x: 1.766, y: 0.453}
   m_SizeDelta: {x: 0.8438, y: 0.4076}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &8983023208109584699

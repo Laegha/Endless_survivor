@@ -16,9 +16,19 @@ MonoBehaviour:
   _statsBuff:
     _range: 0
     _attackSpeed: 0.1
-    _damage: 2
+    _damage: 1
     _knockback: 0
   _durationType: 1
   _enemyKillsNeeded: 10
   _timeDuration: 5
   _buffParticleSystem: {fileID: 0}
+  _onBuffPlayerGfxChanger:
+    materialOverride:
+      authority: 0
+      material: {fileID: 0}
+    addedParticles: {fileID: 0}
+  _onBuffSFX:
+    _possibleSounds: []
+    _volume: 1
+    _minPitchVariation: 0
+    _maxPitchVariation: 0
