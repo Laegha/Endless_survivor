@@ -58,6 +58,11 @@ public class CustomLineInfo
         {
             Vector2 currVertex = GetVertexPosById(i);
             Vector2 nextVertex = GetVertexPosById(i + 1);
+            _lineVertices.Add(currVertex);
+            if(i == totalVertices -2)
+                        _lineVertices.Add(nextVertex);
+            
+		
 
             GenerateLineSegment(currVertex, nextVertex, _lineData.TileInfo);
         }
