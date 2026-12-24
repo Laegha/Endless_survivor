@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c6a9a0660705c64eac4784dbe23b44c, type: 3}
+  m_Name: DonutVest
+  m_EditorClassIdentifier: 
+  _itemName: Donut Vest
+  _itemDescript: 
+  _itemSprite: {fileID: 21300000, guid: 34aec1ebc7a102444989e59562d6b2c3, type: 3}
+  _itemMaxCopies: 1
+  _unremovableItem: 0
+  _itemOverrides: []
+  _itemBehaviours:
+  - rid: 909968580704993280
+  - rid: 909968580704993281
+  - rid: 909968594120474624
+  _itemPools: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 909968580704993280
+      type: {class: AddCostumesPassiveItemBehaviour, ns: , asm: Assembly-CSharp}
+      data:
+        _behaviourId: AddCostume
+        _addingCostumes:
+        - {fileID: 11400000, guid: e30a0c63d0c8ae54f83d006b9f51fdbb, type: 2}
+    - rid: 909968580704993281
+      type: {class: IncreasePlayerStatsPassiveItemBehaviour, ns: , asm: Assembly-CSharp}
+      data:
+        _behaviourId: IncreaseDefense
+        _increasingStats:
+          _initialHP: 0
+          _hpIncrement: 0
+          _hpRegeneration: 0
+          _defense: 1
+          _minSpeed: 0
+          _maxSpeed: 0
+          _acceleration: 0
+    - rid: 909968594120474624
+      type: {class: RemoveAfterHPLostPassiveItemBehaviour, ns: , asm: Assembly-CSharp}
+      data:
+        _behaviourId: Break
+        _hpLostToRemove: 12

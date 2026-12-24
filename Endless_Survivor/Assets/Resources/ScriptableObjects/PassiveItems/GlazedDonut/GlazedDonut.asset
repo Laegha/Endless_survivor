@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c6a9a0660705c64eac4784dbe23b44c, type: 3}
+  m_Name: GlazedDonut
+  m_EditorClassIdentifier: 
+  _itemName: Glazed donut
+  _itemDescript: Eating them increases defense
+  _itemSprite: {fileID: 21300000, guid: 701d8ff7891405844931acfc96da6e81, type: 3}
+  _itemMaxCopies: -1
+  _unremovableItem: 0
+  _itemOverrides: []
+  _itemBehaviours:
+  - rid: 909968594120474625
+  _itemPools: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 909968594120474625
+      type: {class: CreatePickupNearPlayerPeriodicallyItemBehaviour, ns: , asm: Assembly-CSharp}
+      data:
+        _behaviourId: CraftItems
+        _possibleCreatedPickup:
+        - _rouletteElement:
+            _spawnAnim:
+              _animationName: Spawn
+              _frames:
+              - {fileID: 21300000, guid: 34aec1ebc7a102444989e59562d6b2c3, type: 3}
+              _framesPerSecond: 1
+              _endAnimationOnEnd: 0
+              _priority: 0
+            _pickupData: {fileID: 11400000, guid: 84d0a1a0037cf4448baabe05ad3017bf, type: 2}
+          _chance: 1
+        _timeBetweenSpawns: 10
+        _chanceOfSpawning: 100
+        _distFromPlayer: 1.5
