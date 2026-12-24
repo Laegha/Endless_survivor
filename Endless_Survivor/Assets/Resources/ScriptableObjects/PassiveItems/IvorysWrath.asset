@@ -12,14 +12,73 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c6a9a0660705c64eac4784dbe23b44c, type: 3}
   m_Name: IvorysWrath
   m_EditorClassIdentifier: 
-  _itemName: 
+  _itemName: Ivory's Wrath
   _itemDescript: 
   _itemSprite: {fileID: 0}
-  _itemMaxCopies: 0
+  _itemMaxCopies: -1
   _unremovableItem: 0
   _itemOverrides: []
-  _itemBehaviours: []
+  _itemBehaviours:
+  - rid: 1351124409310511106
+  - rid: 1351124409310511107
+  - rid: 1351124409310511111
   _itemPools: 0
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 1351124409310511106
+      type: {class: ActivateRandomPeriodicallyItemBehaviour, ns: , asm: Assembly-CSharp}
+      data:
+        _behaviourId: ActivateStars
+        _possibleActivatedIds:
+        - _rouletteElement: CreateSmall
+          _chance: 3
+        - _rouletteElement: CreateBig
+          _chance: 1
+        _timeBetweenActivations:
+          min: 1
+          max: 1.5
+        _particlesOnActivation: {fileID: 0}
+        _particlesOffsetFromPlayer: {x: 0, y: 0}
+        _particlesDuration: 0
+        _onActivateSFX:
+          _possibleSounds: []
+          _volume: 1
+          _minPitchVariation: 0
+          _maxPitchVariation: 0
+    - rid: 1351124409310511107
+      type: {class: CreateSupportObjsNearPlayerOnActivatePassiveItemBehaviour, ns: , asm: Assembly-CSharp}
+      data:
+        _behaviourId: CreateSmall
+        _createdSupportObjs:
+        - {fileID: 11400000, guid: 21cd61062df58db49bf29eb8c6feba3b, type: 2}
+        _createdObjsPattern:
+          rid: 1351124409310511110
+        _distanceToPlayer:
+          min: 0
+          max: 0
+    - rid: 1351124409310511110
+      type: {class: ICirclePattern, ns: , asm: Assembly-CSharp}
+      data:
+        _radius: 0
+        _startAngle: 0
+        _fitCircle: 0
+        _angleStep: 0
+    - rid: 1351124409310511111
+      type: {class: CreateSupportObjsNearPlayerOnActivatePassiveItemBehaviour, ns: , asm: Assembly-CSharp}
+      data:
+        _behaviourId: CreateBig
+        _createdSupportObjs:
+        - {fileID: 11400000, guid: 3c080f9c1c379f94797ebfb4c8eea805, type: 2}
+        _createdObjsPattern:
+          rid: 1351124409310511112
+        _distanceToPlayer:
+          min: 0
+          max: 0
+    - rid: 1351124409310511112
+      type: {class: ICirclePattern, ns: , asm: Assembly-CSharp}
+      data:
+        _radius: 0
+        _startAngle: 0
+        _fitCircle: 0
+        _angleStep: 0

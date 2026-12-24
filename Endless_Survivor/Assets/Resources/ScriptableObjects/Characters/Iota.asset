@@ -36,7 +36,8 @@ MonoBehaviour:
     _fixedPosition: {x: 0, y: 0}
   _initialWeapons:
   - {fileID: 11400000, guid: 0cdbac5c9999bdb46bbb317013ada4c0, type: 2}
-  _initialPassives: []
+  _initialPassives:
+  - {fileID: 11400000, guid: f38bb556f79e9504f98ea1c3b0802d43, type: 2}
   _playerStats:
     _initialHP: 15
     _hpIncrement: 2

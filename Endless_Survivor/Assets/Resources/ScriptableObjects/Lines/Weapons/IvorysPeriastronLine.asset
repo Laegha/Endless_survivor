@@ -15,9 +15,9 @@ MonoBehaviour:
   _tileInfo:
     tileSprite: {fileID: 21300000, guid: 02ffc066e798c4a419c8c83bf7fcbd4c, type: 3}
     tileColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    tileSize: {x: 0.125, y: 1}
+    tileSize: {x: 0.125, y: 0.4}
     isVertical: 0
-  _lineMaterial: {fileID: 2100000, guid: a8b725793d5841246a5976c6d21aed16, type: 2}
+  _lineMaterial: {fileID: 2100000, guid: 5e9c79b4095987d448115f6849c335a3, type: 2}
   _lineWidth:
     serializedVersion: 2
     m_Curve: []
@@ -27,9 +27,9 @@ MonoBehaviour:
   _lineWidthMultiplier: 0
   _lineRenderOffset: 0
   _lineStartPointAnimation:
-    _animationName: 
+    _animationName: Start
     _frames: []
-    _framesPerSecond: 0
+    _framesPerSecond: 1
     _endAnimationOnEnd: 0
     _priority: 0
   _lineEndPointAnimation:
@@ -46,6 +46,6 @@ MonoBehaviour:
     - rid: 5463755248126132225
       type: {class: DissapearOverTimeLineModifier, ns: , asm: Assembly-CSharp}
       data:
-        _tileDissapearingMaterial: {fileID: -876546973899608171, guid: 156e308c4ca9305439b160e2617e3dcb, type: 3}
+        _tileDissapearingMaterial: {fileID: 2100000, guid: 5e9c79b4095987d448115f6849c335a3, type: 2}
         _lineLinearDissapearSpeed: 15
         _dissapearOnStart: 1

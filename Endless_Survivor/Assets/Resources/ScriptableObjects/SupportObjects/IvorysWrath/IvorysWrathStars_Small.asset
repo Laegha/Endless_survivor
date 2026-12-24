@@ -14,10 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _supportObjBehaviours:
   - rid: 5463755234323988480
+  - rid: 1351124409310511104
+  - rid: 1351124409310511114
   _idleAnimation:
-    _animationName: 
-    _frames: []
-    _framesPerSecond: 0
+    _animationName: Idle
+    _frames:
+    - {fileID: 0}
+    _framesPerSecond: 1
     _endAnimationOnEnd: 0
     _priority: 0
   _renderingOffset: 0
@@ -25,14 +28,33 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 1351124409310511104
+      type: {class: DestroyAfterTimeSupportObjBehaviour, ns: , asm: Assembly-CSharp}
+      data:
+        _destroyTime:
+          min: 1.2
+          max: 3
+    - rid: 1351124409310511114
+      type: {class: FollowPlayerSupportObjBehaviour, ns: , asm: Assembly-CSharp}
+      data:
+        _movingAnimation:
+          _animationName: Move
+          _frames:
+          - {fileID: 0}
+          _framesPerSecond: 1
+          _endAnimationOnEnd: 0
+          _priority: 0
+        _playerPosOffset: {x: 0, y: 0}
+        _speedLessThanPlayer: 0
+        _stopDist: 0
     - rid: 5463755234323988480
       type: {class: ShootInFixedPatternSupportObjBehaviour, ns: , asm: Assembly-CSharp}
       data:
         _attackStats:
           _range: 8
           _attackSpeed: 1.5
-          _damage: 0
-          _knockback: 14
+          _damage: 5
+          _knockback: 0
         _statsScaling:
           _range: 0
           _attackSpeed: 0
@@ -40,8 +62,9 @@ MonoBehaviour:
           _knockback: 0
         _shootAnim:
           _animationName: 
-          _frames: []
-          _framesPerSecond: 0
+          _frames:
+          - {fileID: 0}
+          _framesPerSecond: 1
           _endAnimationOnEnd: 0
           _priority: 0
         _shootPattern:
@@ -53,12 +76,13 @@ MonoBehaviour:
           _proyectileSpeed: 10
           _proyectileSpread: 0
           _proyectileAnim:
-            _animationName: 
-            _frames: []
-            _framesPerSecond: 0
+            _animationName: Proyectile
+            _frames:
+            - {fileID: 21300000, guid: 384ee6f14173f7140bfde384218abb51, type: 3}
+            _framesPerSecond: 1
             _endAnimationOnEnd: 0
             _priority: 0
-          _colliderSize: {x: 0.1, y: 0.1}
+          _colliderSize: {x: 0.3, y: 0.3}
           _colliderDirection: 0
           _proyectileMaterial: {fileID: 0}
           _particlesPrefab: {fileID: 0}
