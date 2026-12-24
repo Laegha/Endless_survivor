@@ -59,6 +59,11 @@ public class RayAttack : Attack
         {
             _rayDissapearModifier.LineDissapearSpeed = () => rayData.LineDissapearSpeed.rand;
             _rayDissapearModifier.StartLineDissapear();
+            _rayDissapearModifier.OnLineDissapearEnd += () => ObjectDestroyingManager.odm.DestroyObj(gameObject);
+        }
+        else
+        {
+            ObjectDestroyingManager.odm.DestroyObj(gameObject, null, rayDist / Mathf.Clamp(rayData.LineDissapearSpeed.rand, 0.1f, Mathf.Infinity));
         }
 
         for (int i = 0; i <= hitObjsAmmount; i++)
