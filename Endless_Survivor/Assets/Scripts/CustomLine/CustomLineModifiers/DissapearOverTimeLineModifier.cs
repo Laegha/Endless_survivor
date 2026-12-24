@@ -10,6 +10,7 @@ public class DissapearOverTimeLineModifier : CustomLineModifierBase
     [SerializeField] Material _tileDissapearingMaterial;
     [Tooltip("The speed IN UNITS at which the line dissapears")][SerializeField] float _lineLinearDissapearSpeed;
     [SerializeField] bool _dissapearOnStart;
+    Action _onLineDissapearEnd; //Add Vector2 for end position
 
     bool _alreadyStarted = false;
 
@@ -20,6 +21,7 @@ public class DissapearOverTimeLineModifier : CustomLineModifierBase
     float _currTileDissapearThreshold = 0;
     public Func<float> LineDissapearSpeed { set { _lineUnitsDissapearSpeed = value; } }
     public int CurrDissapearingTile { get { return _currDissapearingTile; } }
+    public Action OnLineDissapearEnd { get { return _onLineDissapearEnd; } set { _onLineDissapearEnd = value; } }
 
     public override void CopyValues(CustomLineModifierBase original, CustomLineInfo lineXInfo)
     {
@@ -66,6 +68,11 @@ public class DissapearOverTimeLineModifier : CustomLineModifierBase
             return;
         _currTileDissapearThreshold -= 1;
         _currDissapearingTile++;
+        if (_currDissapearingTile == _tilesMaterials.Count)
+        {
+            EndLineDissapear();
+            _currDissapearingTile++;
+        }
     }
 
     void UpdateMaterials()
@@ -78,5 +85,11 @@ public class DissapearOverTimeLineModifier : CustomLineModifierBase
         }
 
         _tilesMaterials[_currDissapearingTile].SetFloat("_Threshold", _currTileDissapearThreshold);
+    }
+    
+    void EndLineDissapear()
+    {
+        _onLineDissapearEnd?.Invoke();
+        ObjectDestroyingManager.odm.DestroyObj(LineInfo.LineTr.gameObject);
     }
 }
