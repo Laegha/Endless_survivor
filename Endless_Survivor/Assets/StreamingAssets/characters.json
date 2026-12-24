@@ -183,5 +183,15 @@
     "fileName": "Raiden",
     "isUnlocked": true,
     "isNew": false
+  },
+  {
+    "fileName": "Iota",
+    "isUnlocked": true,
+    "isNew": false
+  },
+  {
+    "fileName": "Otis",
+    "isUnlocked": true,
+    "isNew": false
   }
 ]
