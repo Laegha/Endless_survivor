@@ -41,6 +41,7 @@ public class ShootInFixedPatternSupportObjBehaviour : SupportObjectBehaviour
     {
         int proyectileCount = (int)_proyectileCount.rand;
         Vector2[] proyectilePositions = _shootPattern.GetPositions(ObjControl.transform.position, proyectileCount).ToArray();
+        _shootTimer = 0;
         foreach (var position in proyectilePositions)
         {
             Vector2 direction = position - (Vector2)ObjControl.transform.position;
